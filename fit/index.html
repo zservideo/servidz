@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find your fit · Servidz</title>
+<meta name="description" content="Five quick questions to see whether Servidz is the right fit. About two minutes.">
+<meta name="theme-color" content="#09090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--accent:#FF6B5B;--accent2:#3D7BFF}
+*{box-sizing:border-box}
+body{margin:0;background:#09090b;color:#d4d4d8;font-family:Inter,-apple-system,system-ui,sans-serif}
+a{color:#fafafa}a:hover{color:#FF8A7D}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 40px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a1a1aa}
+.bar{height:2px;background:#18181b}.bar i{display:block;height:2px;background:var(--accent);transition:width .3s}
+main{max-width:1280px;margin:0 auto;padding:64px 40px 96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+aside{flex:1 1 280px;max-width:360px;background:#0a0a0a;border:1px solid #27272a;border-radius:12px;padding:24px}
+aside .row{padding:12px 0;border-top:1px solid #27272a}
+aside .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a1a1aa;margin-bottom:4px}
+aside .v{font-size:15px;color:#fafafa;line-height:1.45}
+section{flex:999 1 560px;min-width:0}
+h1{margin:0 0 16px;color:#fafafa;font-weight:600;letter-spacing:-.03em;line-height:1.08;font-size:44px}
+h1:focus{outline:none}
+.lede{margin:0 0 16px;max-width:640px;font-size:17px;line-height:1.6}
+.help{margin:0 0 32px;font-size:16px;line-height:1.6;color:#a1a1aa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.opt{font:inherit;text-align:left;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:20px;min-height:88px;border-radius:12px;border:1px solid #27272a;background:#0a0a0a;color:#d4d4d8}
+.opt:hover{border-color:#52525b}
+.opt[aria-pressed=true]{border-color:var(--accent2);background:#0f1626}
+.opt .d{flex:none;margin-top:6px;width:10px;height:10px;border-radius:50%;background:#3f3f46}
+.opt b{display:block;color:#fafafa;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:4px}
+.opt small{color:#a1a1aa;font-size:14px;line-height:1.5}
+.btn{font:inherit;font-weight:600;font-size:15px;color:#09090b;background:var(--accent);border:0;border-radius:12px;padding:14px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{color:#09090b;filter:brightness(1.08)}
+.btn[disabled]{background:#52525b;cursor:not-allowed}
+.ghost{font:inherit;font-size:15px;color:#d4d4d8;background:transparent;border:1px solid #3f3f46;border-radius:12px;padding:14px 20px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+.field{margin-top:20px;display:flex;flex-direction:column;gap:8px;max-width:480px}
+.field input{font:inherit;font-size:16px;color:#fafafa;background:#18181b;border:1px solid #3f3f46;border-radius:10px;padding:12px 14px;min-height:48px}
+.card{background:#0a0a0a;border:1px solid #27272a;border-radius:12px;padding:20px 24px;margin-bottom:24px;max-width:720px}
+ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;max-width:640px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media(max-width:640px){.wrap,main{padding-left:20px;padding-right:20px}main{padding-top:40px}h1{font-size:34px !important}aside{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="/"><span class="dot"></span><span class="mono label" style="color:#f4f4f5;letter-spacing:.32em;font-weight:500">Servidz</span></a>
+<span class="mono label" id="plabel">Find your fit · About two minutes</span>
+</div>
+<div class="bar"><i id="pbar" style="width:0%"></i></div>
+</header>
+<main>
+<aside aria-label="Your answers">
+<div class="mono label" style="letter-spacing:.18em;margin-bottom:16px">Your path</div>
+<div id="summary"></div>
+</aside>
+<section id="screen" aria-live="polite"></section>
+</main>
+<noscript><p style="max-width:640px;margin:0 auto 64px;padding:0 20px">This page needs JavaScript. You can always write to <a href="mailto:office@servidz.com">office@servidz.com</a>.</p></noscript>
+<script>
+(function () {
+  var A = '#FF6B5B', B = '#3D7BFF';
+  var D = {
+    who: [
+      { id: 'founder', label: "I'm building a company", sub: 'Early-stage and venture-track', tag: 'Founder', dot: B },
+      { id: 'owner', label: 'I own an established business', sub: 'Profitable, privately held, often family-run', tag: 'Owner', dot: A },
+      { id: 'corporate', label: 'I lead growth at a larger company', sub: 'Corporate, PE-backed or institutional', tag: 'Company', dot: B },
+      { id: 'peer', label: "I'd like to trade introductions", sub: 'Agencies, operators and advisors', tag: 'Peer', dot: A },
+      { id: 'investor', label: "I'm an operator who invests", sub: 'Fellow operators who back companies and like to co-invest', tag: 'Investor', dot: '#fafafa' },
+      { id: 'vendor', label: 'Offering a service, or looking for a role', sub: 'Vendors, recruiters and job seekers', tag: 'Other', dot: '#52525b' }
+    ],
+    focus: [
+      { id: 'early', label: 'Early-stage founders', sub: 'Pre-seed to Series A', tag: 'Early-stage' },
+      { id: 'private', label: 'Profitable private businesses', sub: 'Owner-led companies that may never sell', tag: 'Private cos' },
+      { id: 'community', label: 'Sports, media and community', sub: 'Teams, audiences and local platforms', tag: 'Sports-media' },
+      { id: 'open', label: 'Still shaping a thesis', sub: 'Open to comparing notes', tag: 'Open thesis' }
+    ],
+    moment: [
+      { id: 'formation', label: 'Formation', sub: 'Starting or shaping something new', tag: 'Formation' },
+      { id: 'growth', label: 'Growth', sub: 'It works. You want more of it, faster', tag: 'Growth' },
+      { id: 'transition', label: 'Transition', sub: 'Succession, a sale, a new chapter or new leadership', tag: 'Transition' },
+      { id: 'activation', label: 'Market activation', sub: 'A new market, partner, launch or audience', tag: 'Activation' }
+    ],
+    needs: [
+      { id: 'gtm', label: 'Sales growth and go-to-market', sub: 'Pipeline, pricing, positioning', tag: 'Go-to-market' },
+      { id: 'brand', label: 'Brand, narrative and communications', sub: 'How the story lands, and with whom', tag: 'Narrative' },
+      { id: 'intros', label: 'Strategic introductions and partners', sub: 'The right rooms and the right people', tag: 'Introductions' },
+      { id: 'build', label: 'Product and venture build', sub: 'From idea to something people use', tag: 'Build' },
+      { id: 'talent', label: 'Talent and team', sub: 'The people who make it happen', tag: 'Talent' }
+    ],
+    shape: [
+      { id: 'sprint', label: 'A focused sprint', sub: 'Fixed scope, fixed price, clear finish line', tag: 'Sprint' },
+      { id: 'advisor', label: 'An ongoing advisor', sub: 'Someone in your corner, aligned on outcomes', tag: 'Advisory' },
+      { id: 'intros', label: 'Introductions, both ways', sub: 'A referral relationship on the record', tag: 'Introductions' },
+      { id: 'unsure', label: 'Not sure yet', sub: "That's fine. The conversation sorts it out", tag: 'Open' }
+    ],
+    source: [
+      { id: 'referral', label: 'Someone referred me', sub: 'A person who knows Servidz', tag: 'Referred' },
+      { id: 'linkedin', label: 'Something I read or heard', sub: 'LinkedIn, a column or a podcast', tag: 'Read' },
+      { id: 'event', label: 'An event or a talk', sub: 'You met us in a room', tag: 'Event' },
+      { id: 'other', label: 'Another way', sub: 'Search, a story, word of mouth', tag: 'Other' }
+    ]
+  };
+  var T = {
+    who: ['Which sounds most like you?', 'Pick the closest. You can add detail in your note.'],
+    focus: ['What do you usually back?', 'Pick the closest. Detail goes in your note.'],
+    moment: ['What moment are you in?', 'Servidz does its best work at one of these four.'],
+    needs: ['What would move the needle?', 'Pick up to three.'],
+    shape: ['How would you like to work?', 'No wrong answer. The terms are the same one page either way.'],
+    source: ['How did you find Servidz?', 'Professional referral preferred.']
+  };
+  function fresh() { return { step: 'intro', who: null, focus: null, moment: null, needs: [], shape: null, source: null, referrer: '' }; }
+  var S = fresh();
+  function seq(w) {
+    if (w === 'vendor') return ['who', 'exit'];
+    if (w === 'peer') return ['who', 'needs', 'source', 'result'];
+    if (w === 'investor') return ['who', 'focus', 'source', 'result'];
+    return ['who', 'moment', 'needs', 'shape', 'source', 'result'];
+  }
+  function find(k, id) { for (var i = 0; i < D[k].length; i++) if (D[k][i].id === id) return D[k][i]; return null; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function go(d) {
+    var q = seq(S.who), i = q.indexOf(S.step);
+    S.step = (d < 0 && i <= 0) ? 'intro' : q[Math.min(q.length - 1, Math.max(0, i + d))];
+    render(true);
+  }
+  function summary() {
+    var r = [], W = find('who', S.who), F = find('focus', S.focus), M = find('moment', S.moment), SH = find('shape', S.shape), SO = find('source', S.source);
+    if (W) r.push(['You', W.label]);
+    if (F) r.push(['Backs', F.label]);
+    if (M) r.push(['Moment', M.label]);
+    if (S.needs.length) r.push(['Needs', S.needs.map(function (n) { return find('needs', n).label; }).join(', ')]);
+    if (SH) r.push(['Shape', SH.label]);
+    if (SO) r.push(['Found us', SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.label]);
+    return r;
+  }
+  function renderSummary(sm) {
+    document.getElementById('summary').innerHTML = sm.length
+      ? sm.map(function (r) { return '<div class="row"><div class="k mono">' + esc(r[0]) + '</div><div class="v">' + esc(r[1]) + '</div></div>'; }).join('')
+      : '<p style="margin:0;font-size:14px;line-height:1.6;color:#a1a1aa">Your answers appear here as you go. Nothing is sent until you choose to email.</p>';
+  }
+  function render(moveFocus) {
+    var el = document.getElementById('screen'), step = S.step, isQ = !!T[step];
+    var q = seq(S.who || 'founder').filter(function (x) { return x !== 'result' && x !== 'exit'; });
+    var total = S.who ? q.length : 5, idx = q.indexOf(step);
+    document.getElementById('plabel').textContent = 'Find your fit · ' + (step === 'intro' ? 'About two minutes' : isQ ? 'Question ' + (idx + 1) + ' of ' + total : 'Done');
+    document.getElementById('pbar').style.width = (step === 'intro' ? 0 : isQ ? Math.round(idx / total * 100) : 100) + '%';
+    var sm = summary();
+    renderSummary(sm);
+    var h = '';
+    if (step === 'intro') {
+      h = '<div class="mono label" style="margin-bottom:28px">Glad you\'re here</div>' +
+        '<h1 style="font-size:52px">Let\'s see if there\'s a fit.</h1>' +
+        '<p class="lede" style="font-size:18px">Five quick questions, about two minutes. If it looks like a fit, your answers become a short note that goes straight to Zach, and you add the rest in your own words.</p>' +
+        '<p class="help" style="margin-bottom:40px">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p>' +
+        '<button type="button" class="btn" data-a="start" style="font-size:16px;padding:16px 24px">Start</button>';
+    } else if (isQ) {
+      var multi = step === 'needs';
+      var title = step === 'needs' && S.who === 'peer' ? 'Where do your clients need help?' : T[step][0];
+      h = '<div class="mono" style="font-size:12px;letter-spacing:.08em;color:#a1a1aa;margin-bottom:16px">Question ' + (idx + 1) + ' of ' + total + '</div>' +
+        '<h1 style="font-size:40px;margin-bottom:10px">' + esc(title) + '</h1><p class="help">' + esc(T[step][1]) + '</p><div class="grid">';
+      D[step].forEach(function (o) {
+        var on = multi ? S.needs.indexOf(o.id) >= 0 : S[step] === o.id;
+        h += '<button type="button" class="opt" data-k="' + step + '" data-id="' + o.id + '" aria-pressed="' + on + '">' +
+          '<span class="d" style="background:' + (o.dot || (on ? B : '#3f3f46')) + '"></span>' +
+          '<span><b>' + esc(o.label) + '</b><small>' + esc(o.sub) + '</small></span></button>';
+      });
+      h += '</div>';
+      if (step === 'source' && S.source === 'referral') {
+        h += '<div class="field"><label for="ref" style="font-size:14px">Who referred you? <span style="color:#a1a1aa">(optional)</span></label>' +
+          '<input id="ref" type="text" placeholder="Name" autocomplete="off" value="' + esc(S.referrer) + '"></div>';
+      }
+      var can = step === 'needs' ? S.needs.length > 0 : step === 'source' ? !!S.source : true;
+      h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
+        ((step === 'needs' || step === 'source') ? '<button type="button" class="btn" data-a="next"' + (can ? '' : ' disabled') + '>Continue</button>' : '') + '</div>';
+    } else if (step === 'result') {
+      var W = find('who', S.who), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
+      var src = SO ? (SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.tag) : '';
+      var subject = ['Fit', W && W.tag, F && F.tag, M && M.tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
+      var lines = ['Hi Servidz office,', ''];
+      sm.forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
+      lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
+      var mailto = 'mailto:office@servidz.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      var ref = SO && SO.id === 'referral';
+      var eb = ref ? 'Referred · read first' : 'Ready to send';
+      var ti = ref ? 'Love it. This looks like a conversation worth having.' : 'Thanks for taking the time.';
+      var bo = 'We turned your answers into a short note. Open it, add a few lines in your own words about what you are building, and hit send. It goes straight to Zach.';
+      if (S.who === 'investor') {
+        eb = 'Operator-investors';
+        ti = 'Good to meet a fellow operator.';
+        bo = 'Tell the office what you back, how you like to work and who introduced you. These conversations start informally, operator to operator.';
+      }
+      h = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:24px"><span class="dot"></span><span class="mono label">' + esc(eb) + '</span></div>' +
+        '<h1>' + esc(ti) + '</h1><p class="lede" style="margin-bottom:32px">' + esc(bo) + '</p>' +
+        '<div class="card"><div class="mono label" style="letter-spacing:.18em;margin-bottom:8px">Subject line we\'ll pre-fill</div>' +
+        '<div class="mono" style="font-size:15px;color:#fafafa;line-height:1.5;overflow-wrap:anywhere">' + esc(subject) + '</div></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-bottom:48px">' +
+        '<a class="btn" style="font-size:16px;padding:16px 24px" href="' + esc(mailto) + '">Email office@servidz.com</a>' +
+        '<span style="font-size:14px;color:#a1a1aa">No mail app? Copy office@servidz.com and paste the subject above.</span></div>' +
+        '<div class="mono label" style="letter-spacing:.18em;margin-bottom:16px">What happens next</div>' +
+        '<ol class="next"><li>Your note goes straight to Zach, tagged so nothing gets lost.</li>' +
+        '<li>If there\'s a fit, you\'ll hear back about a short conversation.</li>' +
+        '<li>Any work starts on one standard page, with no surprises.</li></ol>' +
+        '<button type="button" class="ghost" data-a="restart">Start over</button>';
+    } else if (step === 'exit') {
+      h = '<div class="mono label" style="margin-bottom:24px">Thank you</div>' +
+        '<h1>We appreciate you thinking of Servidz.</h1>' +
+        '<p class="lede">We don\'t take vendor proposals or applications through the site, so we\'d rather tell you now than leave you waiting. When there\'s an opening or a need, it goes to people we already know first.</p>' +
+        '<p class="help" style="margin-bottom:40px">If someone who knows Servidz suggested you reach out, head back and pick the door that fits the work. Either way, we\'d love to stay connected.</p>' +
+        '<div class="actions" style="margin-top:0"><button type="button" class="ghost" data-a="back">Back</button>' +
+        '<a class="btn" href="https://www.linkedin.com/in/zservideo/">Follow Zach on LinkedIn</a>' +
+        '<a class="ghost" href="/">Back to servidz.com</a></div>';
+    }
+    el.innerHTML = h;
+    if (moveFocus) {
+      var f = el.querySelector('h1');
+      if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  var screen = document.getElementById('screen');
+  screen.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'start') { S.step = 'who'; render(true); return; }
+    if (a === 'back') { go(-1); return; }
+    if (a === 'next') { go(1); return; }
+    if (a === 'restart') { S = fresh(); render(true); return; }
+    var k = b.getAttribute('data-k'), id = b.getAttribute('data-id');
+    if (!k) return;
+    if (k === 'needs') {
+      var i = S.needs.indexOf(id);
+      if (i >= 0) S.needs.splice(i, 1); else if (S.needs.length < 3) S.needs.push(id);
+      render(false); return;
+    }
+    if (k === 'source') {
+      S.source = id; render(false);
+      var r = document.getElementById('ref'); if (r) r.focus();
+      return;
+    }
+    S[k] = id;
+    if (k === 'who') { S.focus = null; S.moment = null; S.needs = []; S.shape = null; }
+    var q = seq(S.who);
+    S.step = q[q.indexOf(k) + 1];
+    render(true);
+  });
+  screen.addEventListener('input', function (e) {
+    if (e.target.id === 'ref') { S.referrer = e.target.value; renderSummary(summary()); }
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>

@@ -1,361 +1,245 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Servidz</title>
-  <meta name="description" content="A modern family office. Selective collaboration. Long-duration ownership." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        fontFamily: {
-          sans: ["Inter", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
-          mono: ["JetBrains Mono", "SF Mono", "ui-monospace", "Menlo", "monospace"],
-        },
-        colors: { canvas: "#09090b", surface: "#0a0a0a" },
-        screens: {
-          'xs': '480px',
-        },
-      }},
-    };
-  </script>
-
-  <style>
-    html, body {
-      background: #09090b;
-      color: #fafafa;
-      font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      font-feature-settings: "ss01", "cv11";
-      overflow-x: hidden;
-    }
-    ::selection { background: #fafafa; color: #09090b; }
-
-    .dot-hub     { box-shadow: 0 0 12px rgba(228,228,231,0.55); }
-    .dot-indigo  { box-shadow: 0 0 14px rgba(99,102,241,0.6); }
-    .dot-emerald { box-shadow: 0 0 14px rgba(16,185,129,0.6); }
-    .dot-amber   { box-shadow: 0 0 12px rgba(245,158,11,0.6); }
-
-    /* Module hover — gentle ambient glow tinted to module's accent */
-    .module {
-      transition: background-color 280ms ease, box-shadow 380ms ease;
-    }
-    .module.hub:hover      { background-color: rgba(228,228,231,0.012); }
-    .module.indigo:hover   { background-color: rgba(99,102,241,0.022); }
-    .module.emerald:hover  { background-color: rgba(16,185,129,0.022); }
-    .module.amber:hover    { background-color: rgba(245,158,11,0.022); }
-    .module.dual:hover     { background-color: rgba(99,102,241,0.014); }
-
-    /* Number marker for each module — large mono digit on the left */
-    .module-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: #52525b; /* zinc-600 */
-    }
-
-    a { color: inherit; }
-
-    /* Mobile typography tightening */
-    @media (max-width: 640px) {
-      .hero-headline { font-size: 2.5rem !important; line-height: 1.02 !important; letter-spacing: -0.03em !important; }
-      .hero-eyebrow  { margin-bottom: 1.5rem !important; }
-      .hero-manifest p { font-size: 17px !important; line-height: 1.55 !important; }
-      .hero-manifest p.secondary { font-size: 16px !important; }
-      .hero-manifest p.tertiary { font-size: 15px !important; }
-      .module-headline { font-size: 1.5rem !important; }
-      .module-body { font-size: 15px !important; }
-      .intake-headline { font-size: 1.75rem !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Servidz · A modern family office</title>
+<meta name="description" content="Servidz is a private founder platform and modern family office on Boston's North Shore. Find your fit in two minutes.">
+<meta property="og:title" content="Servidz · A modern family office">
+<meta property="og:description" content="A private founder platform on Boston's North Shore. Engagement is selective.">
+<meta property="og:url" content="https://servidz.com/">
+<meta name="theme-color" content="#09090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090b}
+a{color:#fafafa}a:hover{color:#FF8A7D}
+.door:hover{border-color:#52525b !important;background:#111114 !important}
+</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}@media(max-width:640px){h1{font-size:44px !important}h2{font-size:30px !important}div[style*="max-width: 1280px"]{padding-left:20px !important;padding-right:20px !important}}</style>
 </head>
+<body>
+<div style="background: #09090b; color: #d4d4d8; font-family: Inter, -apple-system, system-ui, sans-serif; min-height: 100vh">
 
-<body class="min-h-screen bg-canvas text-zinc-50">
+<header style="border-bottom: 1px solid #27272a; background: rgba(9,9,11,0.92)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6B5B"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: #f4f4f5; font-weight: 500">Servidz</span>
+</div>
+<nav aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 14px">
+<a href="#principal" style="color: #a1a1aa; text-decoration: none">Zach</a>
+<a href="#areas" style="color: #a1a1aa; text-decoration: none">What we do</a>
+<a href="#how" style="color: #a1a1aa; text-decoration: none">How we work</a>
+<a href="#notes" style="color: #a1a1aa; text-decoration: none">Notes</a>
+<a href="/fit/" style="color: #09090b; background: #FF6B5B; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 10px">Find your fit</a>
+</nav>
+</div>
+</header>
 
-  <!-- ── HEADER ─────────────────────────────────────────────── -->
-  <header class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800 bg-canvas/90 backdrop-blur-md">
-    <div class="mx-auto max-w-[1400px] px-6 sm:px-8 md:px-14 py-4 sm:py-5 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <span class="w-2 h-2 rounded-full bg-zinc-200 dot-hub"></span>
-        <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] sm:tracking-[0.32em] text-zinc-100 uppercase font-medium">Servidz</span>
-      </div>
-      <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.22em] text-zinc-400 uppercase text-right">
-        <span class="hidden xs:inline">North Shore · </span>Boston <span class="hidden sm:inline">· Selective Intake</span>
-      </span>
-    </div>
-  </header>
+<section style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 120px 40px 104px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 620px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500; margin-bottom: 48px">Private founder platform · North Shore, Boston</div>
+<h1 style="margin: 0 0 40px; color: #fafafa; font-weight: 600; font-size: 68px; line-height: 1.0; letter-spacing: -0.035em">A modern family office<span style="color: #FF6B5B">.</span></h1>
+<p style="margin: 0 0 24px; max-width: 860px; color: #f4f4f5; font-size: 22px; line-height: 1.55; letter-spacing: -0.015em">Servidz works with a small number of founders, owners and operators at moments of formation, growth, transition or market activation.</p>
+<p style="margin: 0 0 48px; max-width: 760px; color: #a1a1aa; font-size: 17px; line-height: 1.65">We look for 1+1=3 opportunities, where capital, relationships, talent, narrative and execution compound. We keep the circle small on purpose, so every relationship gets real attention. If someone sent you our way, welcome. Start here.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="/fit/" style="display: inline-flex; align-items: center; gap: 10px; color: #09090b; background: #FF6B5B; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 12px">Find your fit
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#09090b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1aa">Five questions · about two minutes</span>
+</div>
+</div>
+<figure style="flex: 1 1 300px; max-width: 420px; margin: 0">
+<svg viewBox="0 0 420 360" width="100%" role="img" aria-label="Illustration: two overlapping circles whose shared area forms a third, one plus one equals three">
+<defs><clipPath id="lensA"><circle cx="170" cy="170" r="110"></circle></clipPath></defs>
+<circle cx="210" cy="170" r="160" fill="none" stroke="#27272a" stroke-dasharray="2 6"></circle>
+<circle cx="170" cy="170" r="110" fill="none" stroke="#FF6B5B" stroke-width="1.5"></circle>
+<circle cx="250" cy="170" r="110" fill="none" stroke="#3D7BFF" stroke-width="1.5"></circle>
+<circle cx="250" cy="170" r="110" fill="#fafafa" fill-opacity="0.9" clip-path="url(#lensA)"></circle>
+<circle cx="210" cy="10" r="3" fill="#52525b"></circle><circle cx="370" cy="170" r="3" fill="#52525b"></circle><circle cx="80" cy="290" r="3" fill="#52525b"></circle>
+<text x="112" y="176" fill="#FF6B5B" font-family="JetBrains Mono, monospace" font-size="15">1</text>
+<text x="300" y="176" fill="#3D7BFF" font-family="JetBrains Mono, monospace" font-size="15">1</text>
+<text x="210" y="178" fill="#09090b" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="500">3</text>
+<text x="210" y="350" fill="#a1a1aa" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">CAPITAL · PEOPLE · STORY · EXECUTION</text>
+</svg>
+</figure>
+</div>
+</section>
 
-  <!-- ── HERO ───────────────────────────────────────────────── -->
-  <section class="border-b border-zinc-800">
-    <div class="mx-auto max-w-[1400px] px-6 sm:px-8 md:px-14 pt-32 pb-24 sm:pt-44 sm:pb-32 md:pt-56 md:pb-40">
-      <div class="hero-eyebrow font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase font-medium mb-12 md:mb-16">
-        Private Founder Platform
-      </div>
+<section aria-labelledby="doors-h" style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 40px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500">Who we work with</span>
+</div>
+<h2 id="doors-h" style="margin: 0 0 12px; color: #fafafa; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">Pick the door that sounds like you.</h2>
+<p style="margin: 0 0 40px; max-width: 640px; color: #a1a1aa; font-size: 16px; line-height: 1.6">Each one opens a short intake shaped to where you are. Two minutes, and we'll both know whether to talk.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<a class="door" href="/fit/" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px; min-height: 200px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3D7BFF"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a1a1aa">Founders</span></span>
+<span style="color: #fafafa; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25">I'm building a company.</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">Early-stage and venture-track. You want an operator on your bench, not another advisor on a slide.</span>
+</a>
+<a class="door" href="/fit/" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px; min-height: 200px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF6B5B"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a1a1aa">Owners</span></span>
+<span style="color: #fafafa; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25">I own an established business.</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">Profitable, privately held, often family-run. You want more growth, or you're planning what comes next.</span>
+</a>
+<a class="door" href="/fit/" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px; min-height: 200px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3D7BFF"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a1a1aa">Companies</span></span>
+<span style="color: #fafafa; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25">I lead growth at a larger company.</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">Corporate, PE-backed or institutional. You need a focused push on a market, partner or launch.</span>
+</a>
+<a class="door" href="/fit/" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px; min-height: 200px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF6B5B"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a1a1aa">Peers</span></span>
+<span style="color: #fafafa; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25">I'd like to trade introductions.</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">Agencies, operators and advisors whose clients overlap with ours. Introductions run both ways.</span>
+</a>
+<a class="door" href="/fit/" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px; min-height: 200px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #fafafa"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a1a1aa">Investors</span></span>
+<span style="color: #fafafa; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25">I'm an operator who invests.</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">You've built things and you back builders. You'd like to compare notes and, sometimes, deals.</span>
+</a>
+</div>
+</div>
+</section>
 
-      <h1 class="hero-headline text-zinc-50 font-semibold mb-16 md:mb-20"
-          style="font-size: clamp(2.5rem, 5.2vw, 4.25rem); letter-spacing: -0.035em; line-height: 1.0;">
-        A modern family office.
-      </h1>
+<section id="principal" aria-labelledby="principal-h" style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 40px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 20px">
+<img src="/assets/zach-family.jpg" alt="Zach Servideo with his wife and two daughters on a North Shore beach" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 12px; border: 1px solid #27272a; display: block">
+<div>
+<div style="color: #fafafa; font-size: 22px; font-weight: 600; letter-spacing: -0.015em">Zach Servideo</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #a1a1aa; margin-top: 6px">Founder and principal, Servidz</div>
+</div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #FF6B5B"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500">The principal</span>
+</div>
+<h2 id="principal-h" style="margin: 0 0 20px; color: #fafafa; font-size: 40px; font-weight: 600; letter-spacing: -0.028em; line-height: 1.1">A portfolio career, held in one place.</h2>
+<p style="margin: 0 0 16px; max-width: 680px; font-size: 18px; line-height: 1.6; color: #d4d4d8">Zach has run a portfolio career since 2011: operating, advising, building and telling stories, often in the same week. He writes about it for BuiltIn. Servidz is Servideo, compressed: the family name, built to hold all of it.</p>
+<p style="margin: 0 0 36px; max-width: 680px; font-size: 16px; line-height: 1.6; color: #a1a1aa">Based in Beverly on Boston's North Shore with his wife and two daughters. Believes the best deals start as good conversations.</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a1a1aa; margin-bottom: 8px">The portfolio, by role</div>
+<div style="border-top: 1px solid #27272a">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #27272a"><span style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF6B5B">Operator</span><span style="flex: 1 1 360px; font-size: 15px; line-height: 1.55; color: #d4d4d8">Growth leadership inside companies he co-owns.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #27272a"><span style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3D7BFF">Advisor</span><span style="flex: 1 1 360px; font-size: 15px; line-height: 1.55; color: #d4d4d8">C-suite communications, media and growth for media and technology companies.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #27272a"><span style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF6B5B">Builder</span><span style="flex: 1 1 360px; font-size: 15px; line-height: 1.55; color: #d4d4d8">Ventures, studios and partner networks, from first idea to first customer.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #27272a"><span style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3D7BFF">Storyteller</span><span style="flex: 1 1 360px; font-size: 15px; line-height: 1.55; color: #d4d4d8">BuiltIn columnist, host of Boston Speaks Up, former contributing editor at the Boston Business Journal.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #27272a"><span style="flex: 0 0 140px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #fafafa">Neighbor</span><span style="flex: 1 1 360px; font-size: 15px; line-height: 1.55; color: #d4d4d8">Civic leadership on the North Shore, and a youth soccer coach on weekends.</span></div>
+</div>
+</div>
+</div>
+</section>
 
-      <div class="hero-manifest grid grid-cols-12 gap-8 max-w-6xl">
-        <div class="col-span-12 md:col-span-10">
-          <p class="text-zinc-100 mb-8 md:mb-10"
-             style="font-size: clamp(17px, 1.6vw, 22px); line-height: 1.55; letter-spacing: -0.015em;">
-            Servidz operates across private holdings, venture formation, strategic advisory, community and media platforms, and market activation.
-          </p>
-          <p class="secondary text-zinc-300 mb-8 md:mb-10"
-             style="font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; letter-spacing: -0.01em;">
-            We look for <span class="text-zinc-50 font-medium">1+1=3 opportunities</span> where capital, relationships, talent, narrative, and execution can compound.
-          </p>
-          <p class="tertiary text-zinc-400 max-w-3xl"
-             style="font-size: clamp(15px, 1.15vw, 16px); line-height: 1.7;">
-            Built for selective collaboration with founders, operators, investors, and institutions navigating moments of formation, growth, transition, or market activation.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="areas" aria-labelledby="areas-h" style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 40px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500">Operating surface</span>
+</div>
+<h2 id="areas-h" style="margin: 0 0 40px; color: #fafafa; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">Six areas, one platform.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); border-top: 1px solid #27272a; border-left: 1px solid #27272a">
+<div style="padding: 32px; border-right: 1px solid #27272a; border-bottom: 1px solid #27272a"><div style="display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #71717a; font-size: 14px">01</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d4d4d8">Private Holdings</span></div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px">Long-duration ownership.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Interests across owned businesses, product ventures, advisory positions and emerging platform bets.</p></div>
+<div style="padding: 32px; border-right: 1px solid #27272a; border-bottom: 1px solid #27272a"><div style="display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #71717a; font-size: 14px">02</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d4d4d8">Venture Formation</span></div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px">0-to-1, where insight compounds.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Company creation and product development where insight, relationships and execution unlock non-obvious opportunity.</p></div>
+<div style="padding: 32px; border-right: 1px solid #27272a; border-bottom: 1px solid #27272a"><div style="display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #71717a; font-size: 14px">03</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d4d4d8">Strategic Advisory</span></div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px">High-leverage, aligned upside.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Selective fractional work across communications, brand, growth, narrative and go-to-market.</p></div>
+<div style="padding: 32px; border-right: 1px solid #27272a; border-bottom: 1px solid #27272a"><div style="display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #71717a; font-size: 14px">04</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d4d4d8">Community &amp; Media</span></div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px">Trust and signal, built locally.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Audience, storytelling and relationship infrastructure that create signal around people, companies and markets.</p></div>
+<div style="padding: 32px; border-right: 1px solid #27272a; border-bottom: 1px solid #27272a"><div style="display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #71717a; font-size: 14px">05</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d4d4d8">Market Activation</span></div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px">Relationships into outcomes.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Relationship-led business development, talent orchestration, partner activation and go-to-market leverage.</p></div>
+<div style="padding: 32px; border-right: 1px solid #27272a; border-bottom: 1px solid #27272a"><div style="display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px"><span style="font-family: 'JetBrains Mono', monospace; color: #71717a; font-size: 14px">06</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d4d4d8">Future Capital</span></div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 8px">Toward principal investing.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Evolving toward principal investing and fund formation, where proprietary access and operating leverage create advantage.</p></div>
+</div>
+</div>
+</section>
 
-  <!-- ── OPERATING SURFACE ──────────────────────────────────── -->
-  <section class="border-b border-zinc-800">
-    <div class="mx-auto max-w-[1400px] px-6 sm:px-8 md:px-14 pt-20 sm:pt-28 pb-2">
-      <div class="flex items-center gap-2.5 mb-2 sm:mb-4">
-        <span class="w-1.5 h-1.5 rounded-full bg-zinc-300"></span>
-        <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase font-medium">
-          Operating Surface
-        </span>
-      </div>
-    </div>
+<section id="how" aria-labelledby="how-h" style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 40px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500">How we work</span>
+</div>
+<h2 id="how-h" style="margin: 0 0 12px; color: #fafafa; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">One standard agreement. Three ways to work together.</h2>
+<p style="margin: 0 0 40px; max-width: 680px; color: #a1a1aa; font-size: 16px; line-height: 1.6">Everyone works on the same one-page Servidz terms, so nobody has to rely on memory later. Most work starts with a focused, paid sprint, and grows from there when it should.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #FF6B5B; margin-bottom: 16px">Sprints</div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px">Fixed scope, fixed price.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">A defined push on growth, a launch or a market, with a clear finish line. Where most work starts.</p></div>
+<div style="background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #3D7BFF; margin-bottom: 16px">Advisory seats</div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px">In your corner, aligned on outcomes.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Ongoing advisory for a small number of companies, with compensation shaped to the company and earned by results.</p></div>
+<div style="background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #fafafa; margin-bottom: 16px">Introductions</div><div style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px">Both ways, on the record.</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">When an introduction turns into business, the person who made it is recognized, in either direction.</p></div>
+</div>
+</div>
+</section>
 
-    <!-- Stacked modules — each is a full-width row with a hairline divider above -->
-    <div class="mx-auto max-w-[1400px] px-6 sm:px-8 md:px-14">
+<section aria-labelledby="steps-h" style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 40px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500">From first note to first engagement</span>
+</div>
+<h2 id="steps-h" style="margin: 0 0 40px; color: #fafafa; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">Four steps, no pitch deck required.</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<li style="border-top: 2px solid #FF6B5B; padding-top: 20px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa; margin-bottom: 8px">01 · Two minutes</div><div style="color: #fafafa; font-size: 18px; font-weight: 600; margin-bottom: 6px">Find your fit</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Five quick questions about where you are and what would move the needle.</p></li>
+<li style="border-top: 2px solid #3f3f46; padding-top: 20px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa; margin-bottom: 8px">02 · Your words</div><div style="color: #fafafa; font-size: 18px; font-weight: 600; margin-bottom: 6px">Write to the office</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Your answers become a short note to office@servidz.com. Add a few lines in your own words.</p></li>
+<li style="border-top: 2px solid #3f3f46; padding-top: 20px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa; margin-bottom: 8px">03 · If there's fit</div><div style="color: #fafafa; font-size: 18px; font-weight: 600; margin-bottom: 6px">A real conversation</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">A short call, no deck needed, to see whether 1+1 can make 3.</p></li>
+<li style="border-top: 2px solid #3f3f46; padding-top: 20px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa; margin-bottom: 8px">04 · One page</div><div style="color: #fafafa; font-size: 18px; font-weight: 600; margin-bottom: 6px">Clear terms</div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a1a1aa">Work starts on the standard Servidz agreement. Everyone knows where they stand.</p></li>
+</ol>
+</div>
+</section>
 
-      <!-- 01 · Private Holdings -->
-      <article class="module hub border-t border-zinc-800 py-14 md:py-20">
-        <div class="grid grid-cols-12 gap-6 md:gap-12">
-          <div class="col-span-12 md:col-span-6 lg:col-span-6">
-            <div class="flex items-baseline gap-5 md:gap-8 mb-6 md:mb-0">
-              <span class="module-num text-[24px] sm:text-[28px] md:text-[32px] leading-none">01</span>
-              <div>
-                <div class="flex items-center gap-2.5 mb-5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-200 dot-hub"></span>
-                  <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase font-medium">Private Holdings</span>
-                </div>
-                <h3 class="module-headline text-zinc-50 font-semibold"
-                    style="font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.025em; line-height: 1.1;">
-                  Long-duration ownership.
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-span-12 md:col-span-6 lg:col-span-5 md:col-start-7 lg:col-start-8">
-            <p class="module-body text-zinc-300 max-w-2xl"
-               style="font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7;">
-              Long-duration interests across owned businesses, product ventures, advisory positions, and emerging platform bets.
-            </p>
-          </div>
-        </div>
-      </article>
+<section id="notes" aria-labelledby="notes-h" style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 40px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #3D7BFF"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500">Notes</span>
+</div>
+<h2 id="notes-h" style="margin: 0 0 12px; color: #fafafa; font-size: 36px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">Get to know us first.</h2>
+<p style="margin: 0 0 40px; max-width: 640px; color: #a1a1aa; font-size: 16px; line-height: 1.6">Not referred? This is the best way to see how Zach thinks before you reach out.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<a class="door" href="https://builtin.com/authors/zach-servideo" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #3D7BFF">Column · BuiltIn</span>
+<span style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Writing on portfolio careers</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">Zach's columns on building a portfolio career and the future of work.</span>
+</a>
+<a class="door" href="https://open.spotify.com/show/4fzTG6l3YEK1pS96heNKX7" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #FF6B5B">Podcast · Spotify</span>
+<span style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Boston Speaks Up</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">Conversations with the people building Boston.</span>
+</a>
+<a class="door" href="https://www.linkedin.com/in/zservideo/" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: #0a0a0a; border: 1px solid #27272a; border-radius: 12px; padding: 28px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #fafafa">LinkedIn</span>
+<span style="color: #fafafa; font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Zach Servideo</span>
+<span style="color: #a1a1aa; font-size: 15px; line-height: 1.55">Where the fuller story lives, week to week.</span>
+</a>
+</div>
+</div>
+</section>
 
-      <!-- 02 · Venture Formation -->
-      <article class="module indigo border-t border-zinc-800 py-14 md:py-20">
-        <div class="grid grid-cols-12 gap-6 md:gap-12">
-          <div class="col-span-12 md:col-span-6 lg:col-span-6">
-            <div class="flex items-baseline gap-5 md:gap-8 mb-6 md:mb-0">
-              <span class="module-num text-[24px] sm:text-[28px] md:text-[32px] leading-none">02</span>
-              <div>
-                <div class="flex items-center gap-2.5 mb-5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 dot-indigo"></span>
-                  <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase font-medium">Venture Formation</span>
-                </div>
-                <h3 class="module-headline text-zinc-50 font-semibold"
-                    style="font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.025em; line-height: 1.1;">
-                  0-to-1, where insight compounds.
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-span-12 md:col-span-6 lg:col-span-5 md:col-start-7 lg:col-start-8">
-            <p class="module-body text-zinc-300 max-w-2xl"
-               style="font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7;">
-              Company creation and product development focused on markets where insight, relationships, and execution can unlock non-obvious opportunity.
-            </p>
-          </div>
-        </div>
-      </article>
+<section aria-labelledby="intake-h" style="border-bottom: 1px solid #27272a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px 104px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 40px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #FF6B5B"></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa; font-weight: 500">Intake</span>
+</div>
+<h2 id="intake-h" style="margin: 0 0 32px; color: #fafafa; font-size: 44px; font-weight: 600; letter-spacing: -0.028em; line-height: 1.18">Engagement is selective.<br><span style="color: #a1a1aa">Professional referral preferred.</span></h2>
+<p style="margin: 0 0 32px; max-width: 640px; font-size: 17px; line-height: 1.6; color: #d4d4d8">If you've read this far, we'd love to hear what you're building.</p>
+<svg viewBox="0 0 1200 90" width="100%" aria-hidden="true" style="display: block; margin: 8px 0 24px">
+<circle cx="980" cy="52" r="26" fill="none" stroke="#FF6B5B" stroke-width="1.5"></circle>
+<path d="M0 64 C 120 58, 220 70, 340 62 S 560 54, 700 63 S 900 70, 1000 62 S 1140 58, 1200 62" fill="none" stroke="#3f3f46" stroke-width="1"></path>
+<path d="M0 76 C 160 72, 300 80, 460 74 S 760 70, 900 76 S 1100 80, 1200 75" fill="none" stroke="#3D7BFF" stroke-width="1" stroke-opacity="0.7"></path>
+<path d="M120 64 l10 -14 l10 14 M150 64 l8 -10 l8 10" fill="none" stroke="#52525b" stroke-width="1"></path>
+</svg>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding-top: 32px; border-top: 1px solid #27272a">
+<a href="/fit/" style="color: #09090b; background: #FF6B5B; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 12px">Find your fit</a>
+<a href="mailto:office@servidz.com" style="font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.04em; color: #fafafa; text-decoration: none">office@servidz.com</a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #a1a1aa">North Shore · Boston · MA</span>
+</div>
+</div>
+</section>
 
-      <!-- 03 · Strategic Advisory -->
-      <article class="module emerald border-t border-zinc-800 py-14 md:py-20">
-        <div class="grid grid-cols-12 gap-6 md:gap-12">
-          <div class="col-span-12 md:col-span-6 lg:col-span-6">
-            <div class="flex items-baseline gap-5 md:gap-8 mb-6 md:mb-0">
-              <span class="module-num text-[24px] sm:text-[28px] md:text-[32px] leading-none">03</span>
-              <div>
-                <div class="flex items-center gap-2.5 mb-5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 dot-emerald"></span>
-                  <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase font-medium">Strategic Advisory</span>
-                </div>
-                <h3 class="module-headline text-zinc-50 font-semibold"
-                    style="font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.025em; line-height: 1.1;">
-                  High-leverage, aligned upside.
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-span-12 md:col-span-6 lg:col-span-5 md:col-start-7 lg:col-start-8">
-            <p class="module-body text-zinc-300 max-w-2xl"
-               style="font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7;">
-              Selective fractional work across communications, brand, growth, narrative, and go-to-market &mdash; typically where the mandate is high-leverage and compensation reflects cash, equity, or upside alignment.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <!-- 04 · Community & Media -->
-      <article class="module amber border-t border-zinc-800 py-14 md:py-20">
-        <div class="grid grid-cols-12 gap-6 md:gap-12">
-          <div class="col-span-12 md:col-span-6 lg:col-span-6">
-            <div class="flex items-baseline gap-5 md:gap-8 mb-6 md:mb-0">
-              <span class="module-num text-[24px] sm:text-[28px] md:text-[32px] leading-none">04</span>
-              <div>
-                <div class="flex items-center gap-2.5 mb-5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500 dot-amber"></span>
-                  <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase font-medium">Community &amp; Media</span>
-                </div>
-                <h3 class="module-headline text-zinc-50 font-semibold"
-                    style="font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.025em; line-height: 1.1;">
-                  Trust and signal, built locally.
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-span-12 md:col-span-6 lg:col-span-5 md:col-start-7 lg:col-start-8">
-            <p class="module-body text-zinc-300 max-w-2xl"
-               style="font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7;">
-              Audience, trust, storytelling, local network density, and relationship infrastructure that create signal around people, companies, and markets.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <!-- 05 · Market Activation -->
-      <article class="module dual border-t border-zinc-800 py-14 md:py-20">
-        <div class="grid grid-cols-12 gap-6 md:gap-12">
-          <div class="col-span-12 md:col-span-6 lg:col-span-6">
-            <div class="flex items-baseline gap-5 md:gap-8 mb-6 md:mb-0">
-              <span class="module-num text-[24px] sm:text-[28px] md:text-[32px] leading-none">05</span>
-              <div>
-                <div class="flex items-center gap-2.5 mb-5">
-                  <span class="flex items-center">
-                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 dot-indigo"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 dot-emerald -ml-1"></span>
-                  </span>
-                  <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase font-medium">Market Activation</span>
-                </div>
-                <h3 class="module-headline text-zinc-50 font-semibold"
-                    style="font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.025em; line-height: 1.1;">
-                  Relationships into outcomes.
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-span-12 md:col-span-6 lg:col-span-5 md:col-start-7 lg:col-start-8">
-            <p class="module-body text-zinc-300 max-w-2xl"
-               style="font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7;">
-              Relationship-led business development, talent orchestration, partner activation, and go-to-market leverage.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <!-- 06 · Future Capital -->
-      <article class="module hub border-t border-zinc-800 py-14 md:py-20">
-        <div class="grid grid-cols-12 gap-6 md:gap-12">
-          <div class="col-span-12 md:col-span-6 lg:col-span-6">
-            <div class="flex items-baseline gap-5 md:gap-8 mb-6 md:mb-0">
-              <span class="module-num text-[24px] sm:text-[28px] md:text-[32px] leading-none">06</span>
-              <div>
-                <div class="flex items-center gap-2.5 mb-5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-200 dot-hub"></span>
-                  <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase font-medium">Future Capital</span>
-                </div>
-                <h3 class="module-headline text-zinc-50 font-semibold"
-                    style="font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.025em; line-height: 1.1;">
-                  Toward principal investing.
-                </h3>
-              </div>
-            </div>
-          </div>
-          <div class="col-span-12 md:col-span-6 lg:col-span-5 md:col-start-7 lg:col-start-8">
-            <p class="module-body text-zinc-300 max-w-2xl"
-               style="font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7;">
-              Servidz is evolving toward principal investing and fund formation, with a focus on opportunities where proprietary access and operating leverage create advantage.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <!-- close bottom border on the section -->
-      <div class="border-t border-zinc-800 h-20 sm:h-28"></div>
-    </div>
-  </section>
-
-  <!-- ── INTAKE ─────────────────────────────────────────────── -->
-  <section class="border-b border-zinc-800">
-    <div class="mx-auto max-w-[1400px] px-6 sm:px-8 md:px-14 pt-20 sm:pt-28 pb-24 sm:pb-32">
-
-      <div class="flex items-center gap-2.5 mb-12 sm:mb-16">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dot-emerald"></span>
-        <span class="font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase font-medium">
-          Intake
-        </span>
-      </div>
-
-      <div class="grid grid-cols-12 gap-8">
-        <div class="col-span-12 md:col-span-9 lg:col-span-8">
-          <p class="intake-headline text-zinc-50 mb-8 md:mb-10"
-             style="font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.18; letter-spacing: -0.028em; font-weight: 600;">
-            Engagement is selective.<br/>
-            <span class="text-zinc-500">Professional referral preferred.</span>
-          </p>
-          <p class="text-zinc-300 max-w-2xl mb-12 md:mb-16"
-             style="font-size: clamp(16px, 1.3vw, 17px); line-height: 1.7;">
-            Thoughtful inquiries are reviewed where there is clear strategic fit.
-          </p>
-
-          <div class="pt-8 md:pt-10 border-t border-zinc-800 flex flex-col md:flex-row md:items-baseline gap-5 md:gap-16">
-            <a href="mailto:office@servidz.com"
-               class="font-mono text-[16px] sm:text-[18px] tracking-[0.04em] text-zinc-50 hover:text-zinc-300 transition-colors font-medium break-all sm:break-normal">
-              office@servidz.com
-            </a>
-            <span class="font-mono text-[12px] sm:text-[13px] tracking-[0.14em] text-zinc-300 uppercase font-medium">
-              North Shore · Boston · MA
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ─────────────────────────────────────────────── -->
-  <footer class="bg-canvas">
-    <div class="mx-auto max-w-[1400px] px-6 sm:px-8 md:px-14 py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
-      <div class="flex items-center gap-3">
-        <span class="w-2 h-2 rounded-full bg-zinc-200 dot-hub"></span>
-        <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] sm:tracking-[0.32em] text-zinc-200 uppercase font-medium">Servidz</span>
-      </div>
-      <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.22em] text-zinc-400 uppercase">
-        © MMXXVI · All Rights Reserved
-      </div>
-    </div>
-  </footer>
-
+<footer>
+<div style="max-width: 1280px; margin: 0 auto; padding: 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6B5B"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: #e4e4e7">Servidz</span></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a1a1aa">© MMXXVI · All Rights Reserved</div>
+</div>
+</footer>
+</div>
 </body>
 </html>
