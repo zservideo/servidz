@@ -76,7 +76,14 @@ ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap
       { id: 'corporate', label: 'I lead growth at a larger company', sub: 'Corporate, PE-backed or institutional', tag: 'Company', dot: B },
       { id: 'peer', label: "I'd like to trade introductions", sub: 'Agencies, operators and advisors', tag: 'Peer', dot: A },
       { id: 'investor', label: "I'm an operator who invests", sub: 'Fellow operators who back companies and like to co-invest', tag: 'Investor', dot: '#fafafa' },
-      { id: 'vendor', label: 'Offering a service, or looking for a role', sub: 'Vendors, recruiters and job seekers', tag: 'Other', dot: '#52525b' }
+      { id: 'talent', label: "I'm a rising star", sub: 'Ambitious, early in my career, and want to build ventures with Zach', tag: 'Talent', dot: A },
+      { id: 'vendor', label: 'Selling a service, or recruiting', sub: 'Vendors, agencies and recruiters', tag: 'Other', dot: '#52525b' }
+    ],
+    skills: [
+      { id: 'growth', label: 'Growth and sales', sub: 'Pipeline, partnerships, closing', tag: 'Growth' },
+      { id: 'story', label: 'Brand, content and storytelling', sub: 'Words, video, design, audience', tag: 'Story' },
+      { id: 'product', label: 'Product and engineering', sub: 'You ship things people use', tag: 'Product' },
+      { id: 'ops', label: 'Operations and finance', sub: 'You make the machine run', tag: 'Ops' }
     ],
     focus: [
       { id: 'early', label: 'Early-stage founders', sub: 'Pre-seed to Series A', tag: 'Early-stage' },
@@ -112,18 +119,20 @@ ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap
   };
   var T = {
     who: ['Which sounds most like you?', 'Pick the closest. You can add detail in your note.'],
+    skills: ['What do you bring?', 'Pick your strongest lane. Show the rest in your note.'],
     focus: ['What do you usually back?', 'Pick the closest. Detail goes in your note.'],
     moment: ['What moment are you in?', 'Servidz does its best work at one of these four.'],
     needs: ['What would move the needle?', 'Pick up to three.'],
     shape: ['How would you like to work?', 'No wrong answer. The terms are the same one page either way.'],
     source: ['How did you find Servidz?', 'Professional referral preferred.']
   };
-  function fresh() { return { step: 'intro', who: null, focus: null, moment: null, needs: [], shape: null, source: null, referrer: '' }; }
+  function fresh() { return { step: 'intro', who: null, skills: null, focus: null, moment: null, needs: [], shape: null, source: null, referrer: '' }; }
   var S = fresh();
   function seq(w) {
     if (w === 'vendor') return ['who', 'exit'];
     if (w === 'peer') return ['who', 'needs', 'source', 'result'];
     if (w === 'investor') return ['who', 'focus', 'source', 'result'];
+    if (w === 'talent') return ['who', 'skills', 'source', 'result'];
     return ['who', 'moment', 'needs', 'shape', 'source', 'result'];
   }
   function find(k, id) { for (var i = 0; i < D[k].length; i++) if (D[k][i].id === id) return D[k][i]; return null; }
@@ -134,8 +143,9 @@ ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap
     render(true);
   }
   function summary() {
-    var r = [], W = find('who', S.who), F = find('focus', S.focus), M = find('moment', S.moment), SH = find('shape', S.shape), SO = find('source', S.source);
+    var r = [], K = find('skills', S.skills), W = find('who', S.who), F = find('focus', S.focus), M = find('moment', S.moment), SH = find('shape', S.shape), SO = find('source', S.source);
     if (W) r.push(['You', W.label]);
+    if (K) r.push(['Brings', K.label]);
     if (F) r.push(['Backs', F.label]);
     if (M) r.push(['Moment', M.label]);
     if (S.needs.length) r.push(['Needs', S.needs.map(function (n) { return find('needs', n).label; }).join(', ')]);
@@ -183,9 +193,9 @@ ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap
       h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
         ((step === 'needs' || step === 'source') ? '<button type="button" class="btn" data-a="next"' + (can ? '' : ' disabled') + '>Continue</button>' : '') + '</div>';
     } else if (step === 'result') {
-      var W = find('who', S.who), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
+      var W = find('who', S.who), K = find('skills', S.skills), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
       var src = SO ? (SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.tag) : '';
-      var subject = ['Fit', W && W.tag, F && F.tag, M && M.tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
+      var subject = ['Fit', W && W.tag, K && K.tag, F && F.tag, M && M.tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
       var lines = ['Hi Servidz office,', ''];
       sm.forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
       lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
@@ -198,6 +208,11 @@ ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap
         eb = 'Operator-investors';
         ti = 'Good to meet a fellow operator.';
         bo = 'Tell the office what you back, how you like to work and who introduced you. These conversations start informally, operator to operator.';
+      }
+      if (S.who === 'talent') {
+        eb = 'Rising talent';
+        ti = 'Love the ambition.';
+        bo = 'Tell Zach what you have built so far, what you want to build next and where to see your work. A link beats a resume.';
       }
       h = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:24px"><span class="dot"></span><span class="mono label">' + esc(eb) + '</span></div>' +
         '<h1>' + esc(ti) + '</h1><p class="lede" style="margin-bottom:32px">' + esc(bo) + '</p>' +
@@ -214,8 +229,8 @@ ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap
     } else if (step === 'exit') {
       h = '<div class="mono label" style="margin-bottom:24px">Thank you</div>' +
         '<h1>We appreciate you thinking of Servidz.</h1>' +
-        '<p class="lede">We don\'t take vendor proposals or applications through the site, so we\'d rather tell you now than leave you waiting. When there\'s an opening or a need, it goes to people we already know first.</p>' +
-        '<p class="help" style="margin-bottom:40px">If someone who knows Servidz suggested you reach out, head back and pick the door that fits the work. Either way, we\'d love to stay connected.</p>' +
+        '<p class="lede">We don\'t take vendor proposals or recruiting pitches through the site, so we\'d rather tell you now than leave you waiting. When there\'s a need, it goes to people we already know first.</p>' +
+        '<p class="help" style="margin-bottom:40px">If you\'re looking to build with Zach, head back and pick &ldquo;I\'m a rising star.&rdquo; Either way, we\'d love to stay connected.</p>' +
         '<div class="actions" style="margin-top:0"><button type="button" class="ghost" data-a="back">Back</button>' +
         '<a class="btn" href="https://www.linkedin.com/in/zservideo/">Follow Zach on LinkedIn</a>' +
         '<a class="ghost" href="/">Back to servidz.com</a></div>';
@@ -249,7 +264,7 @@ ol.next{margin:0 0 40px;padding-left:20px;display:flex;flex-direction:column;gap
       return;
     }
     S[k] = id;
-    if (k === 'who') { S.focus = null; S.moment = null; S.needs = []; S.shape = null; }
+    if (k === 'who') { S.skills = null; S.focus = null; S.moment = null; S.needs = []; S.shape = null; }
     var q = seq(S.who);
     S.step = q[q.indexOf(k) + 1];
     render(true);
