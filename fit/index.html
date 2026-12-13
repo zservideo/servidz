@@ -53,6 +53,7 @@ h1:focus{outline:none}
 ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;max-width:620px;color:var(--mute)}
 :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 @media(max-width:720px){.wrap,main{padding-left:22px;padding-right:22px}main{padding-top:48px;gap:40px}h1{font-size:42px !important}aside{order:2;flex-basis:100%}.opt b{font-size:22px}}
+  h1 em{font-style:normal;color:#FF6B5B}
 </style>
 </head>
 <body>
@@ -266,7 +267,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
     var h = '';
     if (step === 'intro') {
       h = '<div class="mono label" style="margin-bottom:28px">Glad you\'re here</div>' +
-        '<h1 style="font-size:76px">Let\'s see if there\'s a fit.</h1>' +
+        '<h1 style="font-size:76px">Let\'s see if there\'s <em>a fit.</em></h1>' +
         '<p class="lede" style="font-size:18px">Five quick questions, about two minutes. If it looks like a fit, your answers become a short note that goes straight to Zach, and you add the rest in your own words.</p>' +
         '<p class="help" style="margin-bottom:40px">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p>' +
         '<button type="button" class="btn" data-a="start" style="font-size:16px;padding:16px 24px">Start</button>';
