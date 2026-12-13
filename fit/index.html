@@ -61,13 +61,16 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
 :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 @media(max-width:720px){.wrap,main{padding-left:22px;padding-right:22px}main{padding-top:48px;gap:40px}h1{font-size:42px !important}aside{order:2;flex-basis:100%}.opt b{font-size:22px}}
   h1 em{font-style:normal;color:#FF6B5B}
+.home-link{font-size:14px;color:var(--body);text-decoration:none;padding:12px 0;white-space:nowrap}.home-link:hover,.home-link:focus-visible{color:var(--paper)}
+@media (max-width:720px){.hide-m{display:none}}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
 <a class="brand" href="/" aria-label="Servidz home"><svg height="20" style="display: block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3252 648" role="img" aria-label="Servidz"><path fill="#f3f1ec" fill-rule="evenodd" d="M70 0L0 70L0 270L70 340L372 340L418 386L418 554L372 600L94 600L48 554L48 472L0 472L0 578L70 648L396 648L466 578L466 362L396 292L94 292L48 246L48 94L94 48L372 48L418 94L418 166L466 166L466 70L396 0ZM577 0L577 648L954 648L954 600L625 600L625 340L912 340L912 292L625 292L625 48L954 48L954 0ZM1046 0L1046 648L1094 648L1094 48L1392 48L1438 94L1438 246L1392 292L1145 292L1145 340L1325 340L1448 648L1502 648L1379 340L1416 340L1486 270L1486 70L1416 0ZM1551 0L1742 648L1832 648L2023 0L1970 0L1793 600L1781 600L1604 0ZM2102 0L2102 648L2150 648L2150 0ZM2275 0L2275 648L2630 648L2720 558L2720 90L2630 0ZM2323 48L2608 48L2672 112L2672 536L2608 600L2323 600Z"/><path fill="#FF6B5B" d="M2787 0L2787 48L3164 48L2787 573L2787 648L3252 648L3252 600L2835 600L3204 86L3204 241L3252 241L3252 0Z"/></svg></a>
-<span class="mono label" id="plabel">Find your fit · About two minutes</span>
+<span class="mono label hide-m" id="plabel">Find your fit · About two minutes</span>
+<a class="home-link" href="/">&larr; Back to home</a>
 </div>
 <div class="bar"><i id="pbar" style="width:0%"></i></div>
 </header>
