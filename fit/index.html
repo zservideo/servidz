@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find your fit · Servidz</title>
+<meta name="description" content="Five quick questions to see whether Servidz is the right fit. About two minutes.">
+<meta name="theme-color" content="#0c0c0b">
+<meta property="og:image" content="https://servidz.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+:root{--accent:#FF6B5B;--accent2:#3D7BFF;--ink:#0c0c0b;--paper:#f3f1ec;--body:#c9c6bf;--mute:#8d8a83;--line:#262523}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--body);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--paper)}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 48px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:12px 0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bar{height:1px;background:var(--line)}.bar i{display:block;height:1px;background:var(--accent);transition:width .4s ease}
+main{max-width:1240px;margin:0 auto;padding:80px 48px 120px;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start}
+aside{flex:0 1 260px;order:2}
+aside .row{padding:14px 0;border-top:1px solid var(--line)}
+aside .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+aside .v{font-size:15px;color:var(--paper);line-height:1.45}
+section{flex:999 1 600px;min-width:0}
+h1{margin:0 0 20px;color:var(--paper);font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.02;font-size:64px}
+h1:focus{outline:none}
+.lede{margin:0 0 16px;max-width:620px;font-size:19px;line-height:1.6;color:var(--body)}
+.help{margin:0 0 40px;font-size:16px;line-height:1.6;color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+.opt{font:inherit;text-align:left;cursor:pointer;display:flex;gap:20px;align-items:baseline;padding:22px 8px 22px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--body);transition:padding .2s ease}
+.opt:hover{padding-left:10px}
+.opt[aria-pressed=true]{padding-left:10px}
+.opt[aria-pressed=true] b{color:var(--accent)}
+.opt .d{flex:none;width:7px;height:7px;border-radius:50%;background:var(--line);transform:translateY(-3px)}
+.opt b{display:block;color:var(--paper);font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;margin-bottom:4px}
+.opt small{color:var(--mute);font-size:15px;line-height:1.5}
+.btn{font:inherit;font-weight:500;font-size:15px;color:var(--ink);background:var(--accent);border:0;border-radius:999px;padding:15px 26px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{color:var(--ink)}
+.btn[disabled]{background:#3a3936;color:var(--mute);cursor:not-allowed}
+.ghost{font:inherit;font-size:15px;color:var(--body);background:transparent;border:1px solid var(--line);border-radius:999px;padding:14px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ghost:hover{border-color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:center}
+.field{margin-top:28px;display:flex;flex-direction:column;gap:10px;max-width:480px}
+.field input{font:inherit;font-size:17px;color:var(--paper);background:transparent;border:0;border-bottom:1px solid var(--mute);border-radius:0;padding:10px 0;min-height:44px}
+.field input:focus{outline:none;border-color:var(--accent)}
+.card{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:32px;max-width:720px}
+ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;max-width:620px;color:var(--mute)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+@media(max-width:720px){.wrap,main{padding-left:22px;padding-right:22px}main{padding-top:48px;gap:40px}h1{font-size:42px !important}aside{order:2;flex-basis:100%}.opt b{font-size:22px}}
+  h1 em{font-style:normal;color:#FF6B5B}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="/" aria-label="Servidz home"><svg height="20" style="display: block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3252 648" role="img" aria-label="Servidz"><path fill="#f3f1ec" fill-rule="evenodd" d="M70 0L0 70L0 270L70 340L372 340L418 386L418 554L372 600L94 600L48 554L48 472L0 472L0 578L70 648L396 648L466 578L466 362L396 292L94 292L48 246L48 94L94 48L372 48L418 94L418 166L466 166L466 70L396 0ZM577 0L577 648L954 648L954 600L625 600L625 340L912 340L912 292L625 292L625 48L954 48L954 0ZM1046 0L1046 648L1094 648L1094 48L1392 48L1438 94L1438 246L1392 292L1145 292L1145 340L1325 340L1448 648L1502 648L1379 340L1416 340L1486 270L1486 70L1416 0ZM1551 0L1742 648L1832 648L2023 0L1970 0L1793 600L1781 600L1604 0ZM2102 0L2102 648L2150 648L2150 0ZM2275 0L2275 648L2630 648L2720 558L2720 90L2630 0ZM2323 48L2608 48L2672 112L2672 536L2608 600L2323 600Z"/><path fill="#FF6B5B" d="M2787 0L2787 48L3164 48L2787 573L2787 648L3252 648L3252 600L2835 600L3204 86L3204 241L3252 241L3252 0Z"/></svg></a>
+<span class="mono label" id="plabel">Find your fit · About two minutes</span>
+</div>
+<div class="bar"><i id="pbar" style="width:0%"></i></div>
+</header>
+<main>
+<aside aria-label="Your answers">
+<div class="mono label" style="margin-bottom:16px">Your path</div>
+<div id="summary"></div>
+</aside>
+<section id="screen" aria-live="polite"></section>
+</main>
+<noscript><p style="max-width:640px;margin:0 auto 64px;padding:0 20px">This page needs JavaScript. You can always write to <a href="mailto:office@servidz.com">office@servidz.com</a>.</p></noscript>
+<script>
+(function () {
+  var A = '#FF6B5B', B = '#3D7BFF';
+  var D = {
+    who: [
+      { id: 'founder', label: "I'm building a company", sub: 'Early-stage and venture-track', tag: 'Founder', dot: B },
+      { id: 'owner', label: 'I own an established business', sub: 'Profitable, privately held, often family-run', tag: 'Owner', dot: A },
+      { id: 'corporate', label: 'I lead growth at a larger company', sub: 'Corporate, PE-backed or institutional', tag: 'Company', dot: B },
+      { id: 'peer', label: "I'd like to trade introductions", sub: 'Agencies, operators and advisors', tag: 'Peer', dot: A },
+      { id: 'investor', label: "I'm an operator who invests", sub: 'Fellow operators who back companies and like to co-invest', tag: 'Investor', dot: '#fafafa' },
+      { id: 'talent', label: "I'm a rising star", sub: 'Ambitious, early in my career, and want to build ventures with Zach', tag: 'Talent', dot: A },
+      { id: 'vendor', label: 'Selling a service, or recruiting', sub: 'Vendors, agencies and recruiters', tag: 'Other', dot: '#52525b' }
+    ],
+    skills: [
+      { id: 'growth', label: 'Growth and sales', sub: 'Pipeline, partnerships, closing', tag: 'Growth' },
+      { id: 'story', label: 'Brand, content and storytelling', sub: 'Words, video, design, audience', tag: 'Story' },
+      { id: 'product', label: 'Product and engineering', sub: 'You ship things people use', tag: 'Product' },
+      { id: 'ops', label: 'Operations and finance', sub: 'You make the machine run', tag: 'Ops' }
+    ],
+    focus: [
+      { id: 'early', label: 'Early-stage founders', sub: 'Pre-seed to Series A', tag: 'Early-stage' },
+      { id: 'private', label: 'Profitable private businesses', sub: 'Owner-led companies that may never sell', tag: 'Private cos' },
+      { id: 'community', label: 'Sports, media and community', sub: 'Teams, audiences and local platforms', tag: 'Sports-media' },
+      { id: 'open', label: 'Still shaping a thesis', sub: 'Open to comparing notes', tag: 'Open thesis' }
+    ],
+    moment: [
+      { id: 'formation', label: 'Formation', sub: 'Starting or shaping something new', tag: 'Formation' },
+      { id: 'growth', label: 'Growth', sub: 'It works. You want more of it, faster', tag: 'Growth' },
+      { id: 'transition', label: 'Transition', sub: 'Succession, a sale, a new chapter or new leadership', tag: 'Transition' },
+      { id: 'activation', label: 'Market activation', sub: 'A new market, partner, launch or audience', tag: 'Activation' }
+    ],
+    needs: [
+      { id: 'gtm', label: 'Sales growth and go-to-market', sub: 'Pipeline, pricing, positioning', tag: 'Go-to-market' },
+      { id: 'brand', label: 'Brand, narrative and communications', sub: 'How the story lands, and with whom', tag: 'Narrative' },
+      { id: 'intros', label: 'Strategic introductions and partners', sub: 'The right rooms and the right people', tag: 'Introductions' },
+      { id: 'build', label: 'Product and venture build', sub: 'From idea to something people use', tag: 'Build' },
+      { id: 'talent', label: 'Talent and team', sub: 'The people who make it happen', tag: 'Talent' }
+    ],
+    shape: [
+      { id: 'sprint', label: 'A focused sprint', sub: 'Fixed scope, fixed price, clear finish line', tag: 'Sprint' },
+      { id: 'advisor', label: 'An ongoing advisor', sub: 'Someone in your corner, aligned on outcomes', tag: 'Advisory' },
+      { id: 'intros', label: 'Introductions, both ways', sub: 'A referral relationship on the record', tag: 'Introductions' },
+      { id: 'unsure', label: 'Not sure yet', sub: "That's fine. The conversation sorts it out", tag: 'Open' }
+    ],
+    source: [
+      { id: 'referral', label: 'Someone referred me', sub: 'A person who knows Servidz', tag: 'Referred' },
+      { id: 'linkedin', label: 'Something I read or heard', sub: 'LinkedIn, a column or a podcast', tag: 'Read' },
+      { id: 'event', label: 'An event or a talk', sub: 'You met us in a room', tag: 'Event' },
+      { id: 'other', label: 'Another way', sub: 'Search, a story, word of mouth', tag: 'Other' }
+    ]
+  };
+  var T = {
+    who: ['Which sounds most like you?', 'Pick the closest. You can add detail in your note.'],
+    skills: ['What do you bring?', 'Pick your strongest lane. Show the rest in your note.'],
+    focus: ['What do you usually back?', 'Pick the closest. Detail goes in your note.'],
+    moment: ['What moment are you in?', 'Servidz does its best work at one of these four.'],
+    needs: ['What would move the needle?', 'Pick up to three.'],
+    shape: ['How would you like to work?', 'No wrong answer. The terms are the same one page either way.'],
+    source: ['How did you find Servidz?', 'Professional referral preferred.']
+  };
+  function fresh() { return { step: 'intro', who: null, skills: null, focus: null, moment: null, needs: [], shape: null, source: null, referrer: '' }; }
+  var S = fresh();
+  function seq(w) {
+    if (w === 'vendor') return ['who', 'exit'];
+    if (w === 'peer') return ['who', 'needs', 'source', 'result'];
+    if (w === 'investor') return ['who', 'focus', 'source', 'result'];
+    if (w === 'talent') return ['who', 'skills', 'source', 'result'];
+    return ['who', 'moment', 'needs', 'shape', 'source', 'result'];
+  }
+  function find(k, id) { for (var i = 0; i < D[k].length; i++) if (D[k][i].id === id) return D[k][i]; return null; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function go(d) {
+    var q = seq(S.who), i = q.indexOf(S.step);
+    S.step = (d < 0 && i <= 0) ? 'intro' : q[Math.min(q.length - 1, Math.max(0, i + d))];
+    render(true);
+  }
+  function summary() {
+    var r = [], K = find('skills', S.skills), W = find('who', S.who), F = find('focus', S.focus), M = find('moment', S.moment), SH = find('shape', S.shape), SO = find('source', S.source);
+    if (W) r.push(['You', W.label]);
+    if (K) r.push(['Brings', K.label]);
+    if (F) r.push(['Backs', F.label]);
+    if (M) r.push(['Moment', M.label]);
+    if (S.needs.length) r.push(['Needs', S.needs.map(function (n) { return find('needs', n).label; }).join(', ')]);
+    if (SH) r.push(['Shape', SH.label]);
+    if (SO) r.push(['Found us', SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.label]);
+    return r;
+  }
+  function renderSummary(sm) {
+    document.getElementById('summary').innerHTML = sm.length
+      ? sm.map(function (r) { return '<div class="row"><div class="k mono">' + esc(r[0]) + '</div><div class="v">' + esc(r[1]) + '</div></div>'; }).join('')
+      : '<p style="margin:0;font-size:14px;line-height:1.6;color:#8d8a83">Your answers appear here as you go. Nothing is sent until you choose to email.</p>';
+  }
+  function render(moveFocus) {
+    var el = document.getElementById('screen'), step = S.step, isQ = !!T[step];
+    var q = seq(S.who || 'founder').filter(function (x) { return x !== 'result' && x !== 'exit'; });
+    var total = S.who ? q.length : 5, idx = q.indexOf(step);
+    document.getElementById('plabel').textContent = 'Find your fit · ' + (step === 'intro' ? 'About two minutes' : isQ ? 'Question ' + (idx + 1) + ' of ' + total : 'Done');
+    document.getElementById('pbar').style.width = (step === 'intro' ? 0 : isQ ? Math.round(idx / total * 100) : 100) + '%';
+    var sm = summary();
+    renderSummary(sm);
+    var h = '';
+    if (step === 'intro') {
+      h = '<div class="mono label" style="margin-bottom:28px">Glad you\'re here</div>' +
+        '<h1 style="font-size:76px">Let\'s see if there\'s <em>a fit.</em></h1>' +
+        '<p class="lede" style="font-size:18px">Five quick questions, about two minutes. If it looks like a fit, your answers become a short note that goes straight to Zach, and you add the rest in your own words.</p>' +
+        '<p class="help" style="margin-bottom:40px">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p>' +
+        '<button type="button" class="btn" data-a="start" style="font-size:16px;padding:16px 24px">Start</button>';
+    } else if (isQ) {
+      var multi = step === 'needs';
+      var title = step === 'needs' && S.who === 'peer' ? 'Where do your clients need help?' : T[step][0];
+      h = '<div class="mono" style="font-size:12px;letter-spacing:.08em;color:#8d8a83;margin-bottom:16px">Question ' + (idx + 1) + ' of ' + total + '</div>' +
+        '<h1 style="margin-bottom:12px">' + esc(title) + '</h1><p class="help">' + esc(T[step][1]) + '</p><div class="grid">';
+      D[step].forEach(function (o) {
+        var on = multi ? S.needs.indexOf(o.id) >= 0 : S[step] === o.id;
+        h += '<button type="button" class="opt" data-k="' + step + '" data-id="' + o.id + '" aria-pressed="' + on + '">' +
+          '<span class="d" style="background:' + (on ? A : '#262523') + '"></span>' +
+          '<span><b>' + esc(o.label) + '</b><small>' + esc(o.sub) + '</small></span></button>';
+      });
+      h += '</div>';
+      if (step === 'source' && S.source === 'referral') {
+        h += '<div class="field"><label for="ref" style="font-size:14px">Who referred you? <span style="color:#8d8a83">(optional)</span></label>' +
+          '<input id="ref" type="text" placeholder="Name" autocomplete="off" value="' + esc(S.referrer) + '"></div>';
+      }
+      var can = step === 'needs' ? S.needs.length > 0 : step === 'source' ? !!S.source : true;
+      h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
+        ((step === 'needs' || step === 'source') ? '<button type="button" class="btn" data-a="next"' + (can ? '' : ' disabled') + '>Continue</button>' : '') + '</div>';
+    } else if (step === 'result') {
+      var W = find('who', S.who), K = find('skills', S.skills), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
+      var src = SO ? (SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.tag) : '';
+      var subject = ['Fit', W && W.tag, K && K.tag, F && F.tag, M && M.tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
+      var lines = ['Hi Servidz office,', ''];
+      sm.forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
+      lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
+      var mailto = 'mailto:office@servidz.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      var ref = SO && SO.id === 'referral';
+      var eb = ref ? 'Referred · read first' : 'Ready to send';
+      var ti = ref ? 'Love it. This looks like a conversation worth having.' : 'Thanks for taking the time.';
+      var bo = 'We turned your answers into a short note. Open it, add a few lines in your own words about what you are building, and hit send. It goes straight to Zach.';
+      if (S.who === 'investor') {
+        eb = 'Operator-investors';
+        ti = 'Good to meet a fellow operator.';
+        bo = 'Tell the office what you back, how you like to work and who introduced you. These conversations start informally, operator to operator.';
+      }
+      if (S.who === 'talent') {
+        eb = 'Rising talent';
+        ti = 'Love the ambition.';
+        bo = 'Tell Zach what you have built so far, what you want to build next and where to see your work. A link beats a resume.';
+      }
+      h = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:24px"><span class="dot"></span><span class="mono label">' + esc(eb) + '</span></div>' +
+        '<h1>' + esc(ti) + '</h1><p class="lede" style="margin-bottom:32px">' + esc(bo) + '</p>' +
+        '<div class="card"><div class="mono label" style="letter-spacing:.18em;margin-bottom:8px">Subject line we\'ll pre-fill</div>' +
+        '<div class="mono" style="font-size:15px;color:#f3f1ec;line-height:1.5;overflow-wrap:anywhere">' + esc(subject) + '</div></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-bottom:48px">' +
+        '<a class="btn" style="font-size:16px;padding:16px 24px" href="' + esc(mailto) + '">Email office@servidz.com</a>' +
+        '<span style="font-size:14px;color:#8d8a83">No mail app? Copy office@servidz.com and paste the subject above.</span></div>' +
+        '<div class="mono label" style="letter-spacing:.18em;margin-bottom:16px">What happens next</div>' +
+        '<ol class="next"><li>Your note goes straight to Zach, tagged so nothing gets lost.</li>' +
+        '<li>If there\'s a fit, you\'ll hear back about a short conversation.</li>' +
+        '<li>Any work starts on one standard page, with no surprises.</li></ol>' +
+        '<button type="button" class="ghost" data-a="restart">Start over</button>';
+    } else if (step === 'exit') {
+      h = '<div class="mono label" style="margin-bottom:24px">Thank you</div>' +
+        '<h1>We appreciate you thinking of Servidz.</h1>' +
+        '<p class="lede">We don\'t take vendor proposals or recruiting pitches through the site, so we\'d rather tell you now than leave you waiting. When there\'s a need, it goes to people we already know first.</p>' +
+        '<p class="help" style="margin-bottom:40px">If you\'re looking to build with Zach, head back and pick &ldquo;I\'m a rising star.&rdquo; Either way, we\'d love to stay connected.</p>' +
+        '<div class="actions" style="margin-top:0"><button type="button" class="ghost" data-a="back">Back</button>' +
+        '<a class="btn" href="https://www.linkedin.com/in/zservideo/">Follow Zach on LinkedIn</a>' +
+        '<a class="ghost" href="/">Back to servidz.com</a></div>';
+    }
+    el.innerHTML = h;
+    if (moveFocus) {
+      var f = el.querySelector('h1');
+      if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  var screen = document.getElementById('screen');
+  screen.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'start') { S.step = 'who'; render(true); return; }
+    if (a === 'back') { go(-1); return; }
+    if (a === 'next') { go(1); return; }
+    if (a === 'restart') { S = fresh(); render(true); return; }
+    var k = b.getAttribute('data-k'), id = b.getAttribute('data-id');
+    if (!k) return;
+    if (k === 'needs') {
+      var i = S.needs.indexOf(id);
+      if (i >= 0) S.needs.splice(i, 1); else if (S.needs.length < 3) S.needs.push(id);
+      render(false); return;
+    }
+    if (k === 'source') {
+      S.source = id; render(false);
+      var r = document.getElementById('ref'); if (r) r.focus();
+      return;
+    }
+    S[k] = id;
+    if (k === 'who') { S.skills = null; S.focus = null; S.moment = null; S.needs = []; S.shape = null; }
+    var q = seq(S.who);
+    S.step = q[q.indexOf(k) + 1];
+    render(true);
+  });
+  screen.addEventListener('input', function (e) {
+    if (e.target.id === 'ref') { S.referrer = e.target.value; renderSummary(summary()); }
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>
