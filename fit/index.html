@@ -140,8 +140,8 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
       { id: 'words', label: 'A few lines in my own words', sub: 'No materials yet, and that is okay', tag: 'In words' }
     ],
     open: [
-      { id: 'yes', label: 'Yes, if the call earns it', sub: 'Show me something useful and I am open to paying for more', tag: 'Open to paid' },
-      { id: 'maybe', label: 'Maybe, depending on the cost', sub: 'I would want the scope and price in writing first', tag: 'Maybe paid' },
+      { id: 'yes', label: 'Yes, that works', sub: 'I am serious about this and ready to talk', tag: 'Paid call ok' },
+      { id: 'maybe', label: 'I have a question first', sub: 'Ask it in your note, before you pay anything', tag: 'Question first' },
       { id: 'no', label: 'Not right now', sub: 'I am looking for free help and good company', tag: 'Not now' }
     ],
     source: [
@@ -161,7 +161,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
     shape: ['How would you like to work?', 'No wrong answer. The terms are the same one page either way.'],
     job: ['What would you hand off first?', 'Pick the one that eats your week.'],
     share: ['What can you share before you talk?', 'Zach reads it first, so the call starts with ideas instead of introductions.'],
-    open: ['If the first call is useful, are you open to paid work?', 'The first call is free, with no strings attached. This tells Zach how much to prepare.'],
+    open: ['The first call is $300. Does that work for you?', 'Zach prepares for it, and you keep the ideas either way. You only pay if he accepts your request.'],
     source: ['How did you find Servidz?', 'Professional referral preferred.']
   };
   function fresh() { return { step: 'intro', who: null, skills: null, focus: null, moment: null, needs: [], shape: null, job: null, share: null, open: null, source: null, referrer: '' }; }
@@ -189,7 +189,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
     if (M) r.push(['Moment', M.label]);
     if (S.needs.length) r.push(['Needs', S.needs.map(function (n) { return find('needs', n).label; }).join(', ')]);
     if (SH) r.push(['Shape', SH.label]);
-    ['job', 'share', 'open'].forEach(function (k) { var o = find(k, S[k]); if (o) r.push([{ job: 'Hand off', share: 'Sharing', open: 'Paid work' }[k], o.label]); });
+    ['job', 'share', 'open'].forEach(function (k) { var o = find(k, S[k]); if (o) r.push([{ job: 'Hand off', share: 'Sharing', open: '$300 call' }[k], o.label]); });
     if (SO) r.push(['Found us', SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.label]);
     return r;
   }
@@ -241,7 +241,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
       var subject = ['Fit', W && W.tag, K && K.tag, F && F.tag, M && M.tag, S.job && find('job', S.job).tag, S.share && find('share', S.share).tag, S.open && find('open', S.open).tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
       var lines = ['Hi Servidz office,', ''];
       sm.forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
-      if (S.who === 'solo') lines.push('', 'What I do, in two lines:', '', '', 'What is coming up (a launch, an event, a deadline):', '', '', S.share === 'deck' ? 'My deck (attached, or a link):' : S.share === 'site' ? 'My website or social page:' : 'What I would love to walk away with:', '', '', 'Name:', 'Business name:', '');
+      if (S.who === 'solo') lines.push('', 'What I do, in two lines:', '', '', 'What is coming up (a launch, an event, a deadline):', '', '', S.share === 'deck' ? 'My deck (attached, or a link):' : S.share === 'site' ? 'My website or social page:' : 'What I would love to walk away with:', '', '', S.open === 'maybe' ? 'My question before we talk:\n\n\nName:' : 'Name:', 'Business name:', '');
       else lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
       var mailto = 'mailto:office@servidz.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       var ref = SO && SO.id === 'referral';
@@ -255,14 +255,14 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
       }
       var steps = ['Your note goes straight to Zach, tagged so nothing gets lost.', "If there's a fit, you'll hear back about a short conversation.", 'Any work starts on one standard page, with no surprises.'];
       if (S.who === 'solo') {
-        eb = 'First call, no strings';
+        eb = 'Your first call';
         ti = 'Zach will come prepared.';
         bo = S.share === 'deck' ? 'Open the note, attach your deck or paste a link, and fill in two short lines. That is what Zach works from before you talk.'
           : S.share === 'site' ? 'Open the note, paste your link, and fill in two short lines. That is what Zach works from before you talk.'
           : 'Open the note and tell Zach what you do and what is coming up. A few honest lines are enough to prepare from.';
-        steps = ['Zach reads what you send. If there\'s a fit, you\'ll hear back about a time to talk.',
-          'The first call is free. He brings ideas for your business, and they\'re yours to use either way.',
-          'If you want more, he\'ll suggest a custom AI-enabled setup built around how you work, with the scope and price in writing.',
+        steps = ['Zach reads what you send. If there\'s a fit, you\'ll hear back with a time to talk and a way to pay. You pay nothing unless he says yes.',
+          'The call is $300. He brings ideas for your business, and they\'re yours to use either way.',
+          'If you want more, he\'ll suggest a custom AI-enabled setup built around how you work, with the scope and price in writing. Go ahead within 30 days and your $300 comes off the price.',
           'You decide. No hard feelings if it isn\'t the right time.'];
       }
       if (S.who === 'talent') {
