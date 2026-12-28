@@ -21,21 +21,20 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--ink);color:#fff;font:500 18px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .5s}
-body[data-step=intro]{background:var(--c);color:var(--ink)}
 a{color:inherit;text-decoration:none}h1,p,ol{margin:0;padding:0}ol{list-style:none}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}h1:focus{outline:none}
 header{padding:30px var(--g) 26px;display:flex;align-items:center;gap:24px}
 .brand{margin-right:auto;padding:6px 0}.brand svg{display:block;width:clamp(116px,10vw,164px);height:auto;color:#fff}
-#plabel{font-weight:600;font-size:17px;color:var(--soft)}[data-step=intro] #plabel{display:none}
+#plabel{font-weight:600;font-size:17px;color:var(--soft)}
 /* the white line from the homepage, now measuring how far along you are */
 .bar{height:var(--s)}.bar i{display:block;height:100%;width:0;background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%);transition:width .7s cubic-bezier(.4,0,.1,1)}
 main{flex:1;padding:clamp(40px,5.4vw,92px) var(--g) clamp(70px,8vw,130px);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,21vw,340px);gap:clamp(40px,6vw,110px);align-items:start}
-[data-step=intro] main,[data-step=exit] main{display:block}[data-step=intro] aside,[data-step=exit] aside{display:none}[data-step=intro] main{display:flex;align-items:center;padding-top:0}
+[data-step=exit] main{display:block}[data-step=exit] aside{display:none}
 h1{font-weight:700;letter-spacing:-.036em;line-height:1;color:#fff;font-size:clamp(38px,4.5vw,80px);max-width:13em;text-wrap:balance}
-[data-step=intro] h1{font-size:clamp(50px,min(8vw,15svh),148px);line-height:.96}
-.eb{font-weight:700;margin-bottom:18px;color:var(--c)}[data-step=intro] .eb{color:var(--ink);font-size:clamp(18px,1.5vw,25px)}
+
+.eb{font-weight:700;margin-bottom:18px;color:var(--c)}
 .lede{margin-top:clamp(20px,2vw,34px);max-width:27em;font-size:clamp(19px,1.5vw,25px);line-height:1.42;font-weight:600;letter-spacing:-.012em;text-wrap:pretty}
-.help{margin-top:16px;max-width:34em;color:var(--soft);text-wrap:pretty}[data-step=intro] .help{color:var(--ink)}
+.help{margin-top:16px;max-width:34em;color:var(--soft);text-wrap:pretty}
 .cutc,.opt,.go,.ghost{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .grid{display:grid;gap:10px;margin-top:clamp(30px,3vw,52px)}
 .opt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 24px;width:100%;min-height:92px;padding:18px 32px;text-align:left;border:0;background:var(--tile);transition:background .22s,color .22s}
@@ -48,9 +47,9 @@ h1{font-weight:700;letter-spacing:-.036em;line-height:1;color:#fff;font-size:cla
 @media(hover:hover){.opt:hover{background:var(--c);color:var(--ink)}.opt:hover small{color:var(--ink)}.opt:hover .ln.k,.opt:hover .to,.opt:hover .tick path:first-child{stroke:var(--ink)}.opt:hover .sq.k{fill:var(--ink)}.opt:hover .to{transform:translate(4px,-4px)}}
 .opt:focus-visible{outline:0;box-shadow:inset 0 0 0 4px #fff}
 .go,.ghost{display:inline-flex;align-items:center;min-height:60px;padding:0 34px;border:0;font-weight:700;font-size:18px;letter-spacing:-.01em;transition:background .25s,color .25s}
-.go{background:#fff;color:var(--ink)}.go:hover{background:var(--c)}[data-step=intro] .go:hover{background:var(--ink);color:#fff}.go[disabled]{background:#2b2a27;color:#8d8a83;cursor:not-allowed}
+.go{background:#fff;color:var(--ink)}.go:hover{background:var(--c)}.go[disabled]{background:#2b2a27;color:#8d8a83;cursor:not-allowed}
 .ghost{background:#2b2a27;color:#fff}.ghost:hover{background:#fff;color:var(--ink)}.go:focus-visible,.ghost:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--c)}
-header .ghost{min-height:48px;padding:0 22px;font-size:16px}[data-step=intro] header .ghost{background:var(--ink)}[data-step=intro] header .ghost:hover{background:#fff}
+header .ghost{min-height:48px;padding:0 22px;font-size:16px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,2.8vw,46px);align-items:center}
 .field{margin-top:24px;max-width:520px;display:grid;gap:10px;font-weight:600}.field span{color:var(--soft);font-weight:500}
 .field input{font:inherit;font-size:19px;color:var(--ink);background:#fff;border:0;border-radius:0;padding:0 20px;min-height:60px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}.field input:focus{outline:0;box-shadow:inset 0 0 0 4px var(--c)}
@@ -60,14 +59,20 @@ aside{background:var(--tile);--cut:22px;padding:28px 28px 32px}aside h2,.next h2
 .next{margin-top:clamp(48px,4.6vw,76px)}.next ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;max-width:980px}.next li{background:var(--tile);padding:24px 26px 28px;--cut:18px;line-height:1.42;color:var(--soft)}.next li b{display:block;color:var(--c);font-size:30px;line-height:1;letter-spacing:-.03em;margin-bottom:22px}
 #z{display:none;width:100%;height:auto;margin-bottom:34px}[data-step=result] #z{display:block}
 #screen{animation:in .45s cubic-bezier(.2,0,.1,1)}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+/* first screen: the welcome and the first question together */
+body[data-step=who] header .ghost{background:var(--tile)}body[data-step=who] header .ghost:hover{background:#fff}[data-step=who] .bar,[data-step=who] aside,[data-step=who] #plabel{display:none}[data-step=who] main{display:block;padding-top:clamp(16px,2vw,36px)}
+.first{display:grid;grid-template-columns:calc(37vw - var(--g)) minmax(0,1fr);gap:8vw;align-items:start}.first h2{margin:0;font-weight:700;font-size:clamp(28px,2.5vw,44px);letter-spacing:-.035em;line-height:1.05;color:#fff;text-wrap:balance}
+@media(min-width:861px){body[data-step=who]{background:linear-gradient(90deg,var(--c) 41vw,var(--ink) 41vw)}.hi{position:sticky;top:clamp(30px,9vh,110px);padding-top:clamp(0px,5vh,60px)}}
+.hi{color:var(--ink)}.hi .eb{color:var(--ink);font-size:clamp(18px,1.4vw,24px)}.hi h1{font-size:clamp(46px,5.9vw,112px);line-height:.96}.hi .help{color:var(--ink);max-width:25em}.hi .lede{max-width:21em}
+.first .eb+h2+.help{margin-top:8px}.first .ask>.eb{margin:0 0 8px}.first .grid{margin-top:clamp(18px,1.7vw,30px);gap:8px}.first .opt{min-height:74px;padding:9px 26px}.first .opt.i{grid-template-columns:50px minmax(0,1fr) auto}.first .opt .gl{width:50px}.first .opt b{font-size:clamp(20px,1.45vw,25px)}.first .opt small{margin-top:1px;font-size:16px}.first .opt:not(.i){min-height:66px}
 @media(max-width:860px){:root{--cut:11px}body{font-size:17px}header{padding:22px var(--g) 18px;gap:12px}#plabel{display:none}header .ghost{min-height:44px;padding:0 16px;font-size:15px}
 main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44px;padding:24px 22px 28px}#z{display:none!important}
 .opt{padding:16px 18px;min-height:82px;gap:0 16px}.opt.i{grid-template-columns:48px minmax(0,1fr) auto}.opt .gl{width:48px}.opt small{font-size:16px}.to{width:20px;height:20px}.tick{width:26px;height:26px}
-.go,.ghost{min-height:54px;padding:0 26px}.next ol{grid-template-columns:1fr}.next li{display:grid;grid-template-columns:32px 1fr;padding:18px 20px 20px}.next li b{margin:0}}
+.go,.ghost{min-height:54px;padding:0 26px}.next ol{grid-template-columns:1fr}.next li{display:grid;grid-template-columns:32px 1fr;padding:18px 20px 20px}.next li b{margin:0}[data-step=who] header{background:var(--c)}[data-step=who] header .ghost{background:var(--ink)}[data-step=who] main{padding-top:0}.first{display:block}.hi{background:var(--c);margin:0 calc(var(--g)*-1);padding:14px var(--g) 34px}.hi .eb{margin-bottom:10px}.hi h1{font-size:clamp(42px,12.4vw,76px)}.hi .lede{margin-top:16px;font-size:19px}.hi .help{margin-top:10px;font-size:16px}.ask{padding-top:32px}.first .opt{min-height:78px;padding:13px 16px}.first .opt.i{grid-template-columns:46px minmax(0,1fr) auto}.first .opt .gl{width:46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-step="intro">
+<body data-step="who">
 <header>
 <a class="brand" href="/" aria-label="Servidz home"><svg class="wm" viewBox="0 0 3252 648" role="img" aria-label="Servidz" fill="currentColor" fill-rule="evenodd"><path d="M70 0L0 70L0 270L70 340L372 340L418 386L418 554L372 600L94 600L48 554L48 472L0 472L0 578L70 648L396 648L466 578L466 362L396 292L94 292L48 246L48 94L94 48L372 48L418 94L418 166L466 166L466 70L396 0ZM577 0L577 648L954 648L954 600L625 600L625 340L912 340L912 292L625 292L625 48L954 48L954 0ZM1046 0L1046 648L1094 648L1094 48L1392 48L1438 94L1438 246L1392 292L1145 292L1145 340L1325 340L1448 648L1502 648L1379 340L1416 340L1486 270L1486 70L1416 0ZM1551 0L1742 648L1832 648L2023 0L1970 0L1793 600L1781 600L1604 0ZM2102 0L2102 648L2150 648L2150 0ZM2275 0L2275 648L2630 648L2720 558L2720 90L2630 0ZM2323 48L2608 48L2672 112L2672 536L2608 600L2323 600Z"/><path class="z" d="M2787 0L2787 48L3164 48L2787 573L2787 648L3252 648L3252 600L2835 600L3204 86L3204 241L3252 241L3252 0Z"/></svg></a>
 <span id="plabel">Find your fit · About two minutes</span>
@@ -152,7 +157,7 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
     shape: ['How would you like to work?', 'No wrong answer. The terms are the same one page either way.'],
     source: ['How did you find Servidz?', 'Professional referral preferred.']
   };
-  function fresh() { return { step: 'intro', who: null, skills: null, focus: null, moment: null, needs: [], shape: null, source: null, referrer: '' }; }
+  function fresh() { return { step: 'who', who: null, skills: null, focus: null, moment: null, needs: [], shape: null, source: null, referrer: '' }; }
   var S = fresh();
   function seq(w) {
     if (w === 'vendor') return ['who', 'exit'];
@@ -165,7 +170,7 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function go(d) {
     var q = seq(S.who), i = q.indexOf(S.step);
-    S.step = (d < 0 && i <= 0) ? 'intro' : q[Math.min(q.length - 1, Math.max(0, i + d))];
+    S.step = q[Math.min(q.length - 1, Math.max(0, i + d))];
     render(true);
   }
   function summary() {
@@ -192,23 +197,23 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
     var el = document.getElementById('screen'), step = S.step, isQ = !!T[step];
     var q = seq(S.who || 'founder').filter(function (x) { return x !== 'result' && x !== 'exit'; });
     var total = S.who ? q.length : 5, idx = q.indexOf(step);
-    document.getElementById('plabel').textContent = 'Find your fit · ' + (step === 'intro' ? 'About two minutes' : isQ ? 'Question ' + (idx + 1) + ' of ' + total : 'Done');
-    document.getElementById('pbar').style.width = (step === 'intro' ? 0 : isQ ? Math.round((idx + 1) / (total + 1) * 100) : 100) + '%';
-    document.body.setAttribute('data-step', isQ ? 'question' : step);
+    document.getElementById('plabel').textContent = 'Find your fit · ' + (isQ ? 'Question ' + (idx + 1) + ' of ' + total : 'Done');
+    document.getElementById('pbar').style.width = (isQ ? Math.round((idx + 1) / (total + 1) * 100) : 100) + '%';
+    document.body.setAttribute('data-step', isQ && step !== 'who' ? 'question' : step);
     var sm = summary();
     renderSummary(sm);
     var h = '';
-    if (step === 'intro') {
-      h = '<div><p class="eb">Glad you\'re here</p>' +
-        '<h1>Let\'s see if there\'s a fit.</h1>' +
-        '<p class="lede">Five quick questions, about two minutes. If it looks like a fit, your answers become a short note that goes straight to Zach, and you add the rest in your own words.</p>' +
-        '<p class="help">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p>' +
-        '<div class="actions"><button type="button" class="go" data-a="start">Start</button></div></div>';
-    } else if (isQ) {
+    if (isQ) {
       var multi = step === 'needs';
       var title = step === 'needs' && S.who === 'peer' ? 'Where do your clients need help?' : T[step][0];
       h = '<p class="eb">Question ' + (idx + 1) + ' of ' + total + '</p>' +
         '<h1>' + esc(title) + '</h1><p class="help">' + esc(T[step][1]) + '</p><div class="grid">';
+      if (step === 'who') {
+        h = '<div class="first"><div class="hi"><p class="eb">Glad you\'re here</p><h1>Let\'s see if there\'s a fit.</h1>' +
+          '<p class="lede">Five quick questions, about two minutes. Your answers become a short note that goes straight to Zach.</p>' +
+          '<p class="help">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p></div>' +
+          '<div class="ask"><p class="eb">Question 1 of ' + total + '</p><h2>' + esc(title) + '</h2><p class="help">' + esc(T[step][1]) + '</p><div class="grid">';
+      }
       D[step].forEach(function (o) {
         var on = multi ? S.needs.indexOf(o.id) >= 0 : S[step] === o.id;
         var icon = step === 'who' && ICON[o.id] || '', stays = multi || step === 'source';
@@ -221,7 +226,8 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
           '<input id="ref" type="text" placeholder="Name" autocomplete="off" value="' + esc(S.referrer) + '"></div>';
       }
       var can = step === 'needs' ? S.needs.length > 0 : step === 'source' ? !!S.source : true;
-      h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
+      if (step === 'who') h += '</div></div>';
+      else h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
         ((step === 'needs' || step === 'source') ? '<button type="button" class="go" data-a="next"' + (can ? '' : ' disabled') + '>Continue</button>' : '') + '</div>';
     } else if (step === 'result') {
       var W = find('who', S.who), K = find('skills', S.skills), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
@@ -277,7 +283,6 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
     var b = e.target.closest('button');
     if (!b) return;
     var a = b.getAttribute('data-a');
-    if (a === 'start') { S.step = 'who'; render(true); return; }
     if (a === 'back') { go(-1); return; }
     if (a === 'next') { go(1); return; }
     if (a === 'restart') { S = fresh(); render(true); return; }
