@@ -88,6 +88,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
   var D = {
     who: [
       { id: 'founder', label: "I'm building a company", sub: 'Early-stage and venture-track', tag: 'Founder', dot: B },
+      { id: 'solo', label: 'I run a business of one', sub: 'Solo founders, freelancers, coaches and creators', tag: 'Solo', dot: A },
       { id: 'owner', label: 'I own an established business', sub: 'Profitable, privately held, often family-run', tag: 'Owner', dot: A },
       { id: 'corporate', label: 'I lead growth at a larger company', sub: 'Corporate, PE-backed or institutional', tag: 'Company', dot: B },
       { id: 'peer', label: "I'd like to trade introductions", sub: 'Agencies, operators and advisors', tag: 'Peer', dot: A },
@@ -126,9 +127,27 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
       { id: 'intros', label: 'Introductions, both ways', sub: 'A referral relationship on the record', tag: 'Introductions' },
       { id: 'unsure', label: 'Not sure yet', sub: "That's fine. The conversation sorts it out", tag: 'Open' }
     ],
+    job: [
+      { id: 'customers', label: 'Finding customers and following up', sub: 'Leads, sponsors, proposals, the replies you owe people', tag: 'Customers' },
+      { id: 'story', label: 'My brand, deck and story', sub: 'Looking and sounding as good as the idea', tag: 'Brand' },
+      { id: 'content', label: 'Content and social', sub: 'Showing up every week without living on your phone', tag: 'Content' },
+      { id: 'launch', label: 'A launch or an event', sub: 'A date is coming, and it is all on you', tag: 'Launch' },
+      { id: 'admin', label: 'The admin', sub: 'Inbox, calendar, notes and paperwork', tag: 'Admin' }
+    ],
+    share: [
+      { id: 'deck', label: 'A deck', sub: 'Rough is fine. It tells Zach the most', tag: 'Deck' },
+      { id: 'site', label: 'A website or social page', sub: 'A link is plenty', tag: 'Link' },
+      { id: 'words', label: 'A few lines in my own words', sub: 'No materials yet, and that is okay', tag: 'In words' }
+    ],
+    open: [
+      { id: 'yes', label: 'Yes, if the call earns it', sub: 'Show me something useful and I am open to paying for more', tag: 'Open to paid' },
+      { id: 'maybe', label: 'Maybe, depending on the cost', sub: 'I would want the scope and price in writing first', tag: 'Maybe paid' },
+      { id: 'no', label: 'Not right now', sub: 'I am looking for free help and good company', tag: 'Not now' }
+    ],
     source: [
       { id: 'referral', label: 'Someone referred me', sub: 'A person who knows Servidz', tag: 'Referred' },
       { id: 'linkedin', label: 'Something I read or heard', sub: 'LinkedIn, a column or a podcast', tag: 'Read' },
+      { id: 'coflo', label: 'CoFlo', sub: 'The free monthly coworking day', tag: 'CoFlo' },
       { id: 'event', label: 'An event or a talk', sub: 'You met us in a room', tag: 'Event' },
       { id: 'other', label: 'Another way', sub: 'Search, a story, word of mouth', tag: 'Other' }
     ]
@@ -140,12 +159,16 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
     moment: ['What moment are you in?', 'Servidz does its best work at one of these four.'],
     needs: ['What would move the needle?', 'Pick up to three.'],
     shape: ['How would you like to work?', 'No wrong answer. The terms are the same one page either way.'],
+    job: ['What would you hand off first?', 'Pick the one that eats your week.'],
+    share: ['What can you share before you talk?', 'Zach reads it first, so the call starts with ideas instead of introductions.'],
+    open: ['If the first call is useful, are you open to paid work?', 'The first call is free, with no strings attached. This tells Zach how much to prepare.'],
     source: ['How did you find Servidz?', 'Professional referral preferred.']
   };
-  function fresh() { return { step: 'intro', who: null, skills: null, focus: null, moment: null, needs: [], shape: null, source: null, referrer: '' }; }
+  function fresh() { return { step: 'intro', who: null, skills: null, focus: null, moment: null, needs: [], shape: null, job: null, share: null, open: null, source: null, referrer: '' }; }
   var S = fresh();
   function seq(w) {
     if (w === 'vendor') return ['who', 'exit'];
+    if (w === 'solo') return S.open === 'no' ? ['who', 'job', 'share', 'open', 'community'] : ['who', 'job', 'share', 'open', 'source', 'result'];
     if (w === 'peer') return ['who', 'needs', 'source', 'result'];
     if (w === 'investor') return ['who', 'focus', 'source', 'result'];
     if (w === 'talent') return ['who', 'skills', 'source', 'result'];
@@ -166,6 +189,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
     if (M) r.push(['Moment', M.label]);
     if (S.needs.length) r.push(['Needs', S.needs.map(function (n) { return find('needs', n).label; }).join(', ')]);
     if (SH) r.push(['Shape', SH.label]);
+    ['job', 'share', 'open'].forEach(function (k) { var o = find(k, S[k]); if (o) r.push([{ job: 'Hand off', share: 'Sharing', open: 'Paid work' }[k], o.label]); });
     if (SO) r.push(['Found us', SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.label]);
     return r;
   }
@@ -176,8 +200,8 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
   }
   function render(moveFocus) {
     var el = document.getElementById('screen'), step = S.step, isQ = !!T[step];
-    var q = seq(S.who || 'founder').filter(function (x) { return x !== 'result' && x !== 'exit'; });
-    var total = S.who ? q.length : 5, idx = q.indexOf(step);
+    var q = seq(S.who || 'founder').filter(function (x) { return x !== 'result' && x !== 'exit' && x !== 'community'; });
+    var total = S.who === 'solo' ? 5 : S.who ? q.length : 5, idx = q.indexOf(step);
     document.getElementById('plabel').textContent = 'Find your fit · ' + (step === 'intro' ? 'About two minutes' : isQ ? 'Question ' + (idx + 1) + ' of ' + total : 'Done');
     document.getElementById('pbar').style.width = (step === 'intro' ? 0 : isQ ? Math.round(idx / total * 100) : 100) + '%';
     var sm = summary();
@@ -187,13 +211,13 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
       h = '<div class="mono label" style="margin-bottom:28px">Glad you\'re here</div>' +
         '<h1 style="font-size:76px">Let\'s see if there\'s <em>a fit.</em></h1>' +
         '<p class="lede" style="font-size:18px">Five quick questions, about two minutes. If it looks like a fit, your answers become a short note that goes straight to Zach, and you add the rest in your own words.</p>' +
-        '<p class="help" style="margin-bottom:40px">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p>' +
+        '<p class="help" style="margin-bottom:40px">Professional referral preferred, but everyone gets a fair read. No signup.</p>' +
         '<button type="button" class="btn" data-a="start" style="font-size:16px;padding:16px 24px">Start</button>';
     } else if (isQ) {
       var multi = step === 'needs';
       var title = step === 'needs' && S.who === 'peer' ? 'Where do your clients need help?' : T[step][0];
       h = '<div class="mono" style="font-size:12px;letter-spacing:.08em;color:#8d8a83;margin-bottom:16px">Question ' + (idx + 1) + ' of ' + total + '</div>' +
-        '<h1 style="margin-bottom:12px">' + esc(title) + '</h1><p class="help">' + esc(T[step][1]) + '</p><div class="grid">';
+        '<h1 style="margin-bottom:12px">' + esc(title) + '</h1><p class="help">' + esc(step === 'source' && S.who === 'solo' ? 'So Zach knows who to thank.' : T[step][1]) + '</p><div class="grid">';
       D[step].forEach(function (o) {
         var on = multi ? S.needs.indexOf(o.id) >= 0 : S[step] === o.id;
         h += '<button type="button" class="opt" data-k="' + step + '" data-id="' + o.id + '" aria-pressed="' + on + '">' +
@@ -205,16 +229,20 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
         h += '<div class="field"><label for="ref" style="font-size:14px">Who referred you? <span style="color:#8d8a83">(optional)</span></label>' +
           '<input id="ref" type="text" placeholder="Name" autocomplete="off" value="' + esc(S.referrer) + '"></div>';
       }
+      if (step === 'share') {
+        h += '<p class="help" style="margin:28px 0 0;font-size:14px;max-width:620px">You attach it to the email yourself at the end. Zach uses AI tools to help him prepare, so please leave out customer data, passwords and anything under an NDA.</p>';
+      }
       var can = step === 'needs' ? S.needs.length > 0 : step === 'source' ? !!S.source : true;
       h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
         ((step === 'needs' || step === 'source') ? '<button type="button" class="btn" data-a="next"' + (can ? '' : ' disabled') + '>Continue</button>' : '') + '</div>';
     } else if (step === 'result') {
       var W = find('who', S.who), K = find('skills', S.skills), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
       var src = SO ? (SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.tag) : '';
-      var subject = ['Fit', W && W.tag, K && K.tag, F && F.tag, M && M.tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
+      var subject = ['Fit', W && W.tag, K && K.tag, F && F.tag, M && M.tag, S.job && find('job', S.job).tag, S.share && find('share', S.share).tag, S.open && find('open', S.open).tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
       var lines = ['Hi Servidz office,', ''];
       sm.forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
-      lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
+      if (S.who === 'solo') lines.push('', 'What I do, in two lines:', '', '', 'What is coming up (a launch, an event, a deadline):', '', '', S.share === 'deck' ? 'My deck (attached, or a link):' : S.share === 'site' ? 'My website or social page:' : 'What I would love to walk away with:', '', '', 'Name:', 'Business name:', '');
+      else lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
       var mailto = 'mailto:office@servidz.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       var ref = SO && SO.id === 'referral';
       var eb = ref ? 'Referred · read first' : 'Ready to send';
@@ -224,6 +252,18 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
         eb = 'Operator-investors';
         ti = 'Good to meet a fellow operator.';
         bo = 'Tell the office what you back, how you like to work and who introduced you. These conversations start informally, operator to operator.';
+      }
+      var steps = ['Your note goes straight to Zach, tagged so nothing gets lost.', "If there's a fit, you'll hear back about a short conversation.", 'Any work starts on one standard page, with no surprises.'];
+      if (S.who === 'solo') {
+        eb = 'First call, no strings';
+        ti = 'Zach will come prepared.';
+        bo = S.share === 'deck' ? 'Open the note, attach your deck or paste a link, and fill in two short lines. That is what Zach works from before you talk.'
+          : S.share === 'site' ? 'Open the note, paste your link, and fill in two short lines. That is what Zach works from before you talk.'
+          : 'Open the note and tell Zach what you do and what is coming up. A few honest lines are enough to prepare from.';
+        steps = ['Zach reads what you send. If there\'s a fit, you\'ll hear back about a time to talk.',
+          'The first call is free. He brings ideas for your business, and they\'re yours to use either way.',
+          'If you want more, he\'ll suggest a custom AI-enabled setup built around how you work, with the scope and price in writing.',
+          'You decide. No hard feelings if it isn\'t the right time.'];
       }
       if (S.who === 'talent') {
         eb = 'Rising talent';
@@ -238,10 +278,16 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
         '<a class="btn" style="font-size:16px;padding:16px 24px" href="' + esc(mailto) + '">Email office@servidz.com</a>' +
         '<span style="font-size:14px;color:#8d8a83">No mail app? Copy office@servidz.com and paste the subject above.</span></div>' +
         '<div class="mono label" style="letter-spacing:.18em;margin-bottom:16px">What happens next</div>' +
-        '<ol class="next"><li>Your note goes straight to Zach, tagged so nothing gets lost.</li>' +
-        '<li>If there\'s a fit, you\'ll hear back about a short conversation.</li>' +
-        '<li>Any work starts on one standard page, with no surprises.</li></ol>' +
+        '<ol class="next">' + steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
         '<button type="button" class="ghost" data-a="restart">Start over</button>';
+    } else if (step === 'community') {
+      h = '<div class="mono label" style="margin-bottom:24px">Come work next to us</div>' +
+        '<h1>Start with CoFlo. It\'s free.</h1>' +
+        '<p class="lede">CoFlo is a pop-up coworking day on the second Friday of every month, at locations across Boston\'s North Shore and beyond. It\'s made for people who work for themselves. Bring your laptop and the thing you\'re stuck on.</p>' +
+        '<p class="help" style="margin-bottom:40px">Not nearby? Zach\'s columns are free to read too. Come back here whenever the timing is right.</p>' +
+        '<div class="actions" style="margin-top:0"><button type="button" class="ghost" data-a="back">Back</button>' +
+        '<a class="btn" href="https://gocoflo.com/">See the next CoFlo</a>' +
+        '<a class="ghost" href="https://builtin.com/authors/zach-servideo">Read Zach\'s columns</a></div>';
     } else if (step === 'exit') {
       h = '<div class="mono label" style="margin-bottom:24px">Thank you</div>' +
         '<h1>We appreciate you thinking of Servidz.</h1>' +
@@ -280,7 +326,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
       return;
     }
     S[k] = id;
-    if (k === 'who') { S.skills = null; S.focus = null; S.moment = null; S.needs = []; S.shape = null; }
+    if (k === 'who') { S.skills = null; S.focus = null; S.moment = null; S.needs = []; S.shape = null; S.job = null; S.share = null; S.open = null; }
     var q = seq(S.who);
     S.step = q[q.indexOf(k) + 1];
     render(true);
@@ -288,6 +334,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
   screen.addEventListener('input', function (e) {
     if (e.target.id === 'ref') { S.referrer = e.target.value; renderSummary(summary()); }
   });
+  if (location.hash === '#solo') { S.who = 'solo'; S.step = 'job'; }
   render(false);
 })();
 </script>
