@@ -6,7 +6,7 @@
 <title>Find your fit · Servidz</title>
 <meta name="description" content="Five quick questions to see whether Servidz is the right fit. About two minutes.">
 <meta name="theme-color" content="#0c0c0b">
-<meta property="og:image" content="https://servidz.com/assets/og-image.jpg">
+<meta property="og:image" content="https://servidz.com/assets/og-summit.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -89,6 +89,7 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
     who: [
       { id: 'founder', label: "I'm building a company", sub: 'Early-stage and venture-track', tag: 'Founder', dot: B },
       { id: 'owner', label: 'I own an established business', sub: 'Profitable, privately held, often family-run', tag: 'Owner', dot: A },
+      { id: 'solo', label: 'I run a business of one', sub: 'Solo founders, freelancers, coaches and creators', tag: 'Solo', dot: B },
       { id: 'corporate', label: 'I lead growth at a larger company', sub: 'Corporate, PE-backed or institutional', tag: 'Company', dot: B },
       { id: 'peer', label: "I'd like to trade introductions", sub: 'Agencies, operators and advisors', tag: 'Peer', dot: A },
       { id: 'investor', label: "I'm an operator who invests", sub: 'Fellow operators who back companies and like to co-invest', tag: 'Investor', dot: '#fafafa' },
@@ -288,6 +289,15 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
   screen.addEventListener('input', function (e) {
     if (e.target.id === 'ref') { S.referrer = e.target.value; renderSummary(summary()); }
   });
+  // A homepage door links to /fit/#its-id: that answer is already given, so open on the next question.
+  function fromDoor() {
+    var id = location.hash.slice(1);
+    if (id === 'vendor' || !find('who', id)) return false;
+    S = fresh(); S.who = id; S.step = seq(id)[1];
+    return true;
+  }
+  window.addEventListener('hashchange', function () { if (fromDoor()) render(true); });
+  fromDoor();
   render(false);
 })();
 </script>
