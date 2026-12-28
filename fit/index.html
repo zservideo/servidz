@@ -15,86 +15,83 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&amp;display=swap">
 <style>
-:root{--accent:#FF6B5B;--accent2:#3D7BFF;--ink:#0c0c0b;--paper:#f3f1ec;--body:#c9c6bf;--mute:#8d8a83;--line:#262523}
+:root{--c:#ff6b5b;--ink:#0c0c0b;--tile:#1b1a18;--soft:#c9c6c0;--g:clamp(22px,5vw,84px);--s:clamp(18px,2.588vw,50px);--cut:14px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--body);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--paper)}
-.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
-.wrap{max-width:1240px;margin:0 auto;padding:28px 48px}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:12px 0}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
-.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.bar{height:1px;background:var(--line)}.bar i{display:block;height:1px;background:var(--accent);transition:width .4s ease}
-main{max-width:1240px;margin:0 auto;padding:80px 48px 120px;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start}
-aside{flex:0 1 260px;order:2}
-aside .row{padding:14px 0;border-top:1px solid var(--line)}
-aside .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-aside .v{font-size:15px;color:var(--paper);line-height:1.45}
-section{flex:999 1 600px;min-width:0}
-h1{margin:0 0 20px;color:var(--paper);font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.02;font-size:64px}
-h1:focus{outline:none}
-.lede{margin:0 0 16px;max-width:620px;font-size:19px;line-height:1.6;color:var(--body)}
-.help{margin:0 0 40px;font-size:16px;line-height:1.6;color:var(--mute)}
-.grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
-.opt{font:inherit;text-align:left;cursor:pointer;display:flex;gap:20px;align-items:baseline;padding:22px 8px 22px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--body);transition:padding .2s ease}
-.opt:hover{padding-left:10px}
-.opt[aria-pressed=true]{padding-left:10px}
-.opt[aria-pressed=true] b{color:var(--accent)}
-.opt .d{flex:none;width:7px;height:7px;border-radius:50%;background:var(--line);transform:translateY(-3px)}
-.opt b{display:block;color:var(--paper);font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;margin-bottom:4px}
-.opt small{color:var(--mute);font-size:15px;line-height:1.5}
-.btn{font:inherit;font-weight:500;font-size:15px;color:var(--ink);background:var(--accent);border:0;border-radius:999px;padding:15px 26px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn:hover{color:var(--ink)}
-.btn[disabled]{background:#3a3936;color:var(--mute);cursor:not-allowed}
-.ghost{font:inherit;font-size:15px;color:var(--body);background:transparent;border:1px solid var(--line);border-radius:999px;padding:14px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.ghost:hover{border-color:var(--mute)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:center}
-.field{margin-top:28px;display:flex;flex-direction:column;gap:10px;max-width:480px}
-.field input{font:inherit;font-size:17px;color:var(--paper);background:transparent;border:0;border-bottom:1px solid var(--mute);border-radius:0;padding:10px 0;min-height:44px}
-.field input:focus{outline:none;border-color:var(--accent)}
-.card{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:32px;max-width:720px}
-ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;max-width:620px;color:var(--mute)}
-:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
-@media(max-width:720px){.wrap,main{padding-left:22px;padding-right:22px}main{padding-top:48px;gap:40px}h1{font-size:42px !important}aside{order:2;flex-basis:100%}.opt b{font-size:22px}}
-  h1 em{font-style:normal;color:#FF6B5B}
-.home-link{font-size:14px;color:var(--body);text-decoration:none;padding:12px 0;white-space:nowrap}.home-link:hover,.home-link:focus-visible{color:var(--paper)}
-@media (max-width:720px){.hide-m{display:none}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--ink);color:#fff;font:500 18px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .5s}
+body[data-step=intro]{background:var(--c);color:var(--ink)}
+a{color:inherit;text-decoration:none}h1,p,ol{margin:0;padding:0}ol{list-style:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}h1:focus{outline:none}
+header{padding:30px var(--g) 26px;display:flex;align-items:center;gap:24px}
+.brand{margin-right:auto;padding:6px 0}.brand svg{display:block;width:clamp(116px,10vw,164px);height:auto;color:#fff}
+#plabel{font-weight:600;font-size:17px;color:var(--soft)}[data-step=intro] #plabel{display:none}
+/* the white line from the homepage, now measuring how far along you are */
+.bar{height:var(--s)}.bar i{display:block;height:100%;width:0;background:#fff;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%);transition:width .7s cubic-bezier(.4,0,.1,1)}
+main{flex:1;padding:clamp(40px,5.4vw,92px) var(--g) clamp(70px,8vw,130px);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,21vw,340px);gap:clamp(40px,6vw,110px);align-items:start}
+[data-step=intro] main,[data-step=exit] main{display:block}[data-step=intro] aside,[data-step=exit] aside{display:none}[data-step=intro] main{display:flex;align-items:center;padding-top:0}
+h1{font-weight:700;letter-spacing:-.036em;line-height:1;color:#fff;font-size:clamp(38px,4.5vw,80px);max-width:13em;text-wrap:balance}
+[data-step=intro] h1{font-size:clamp(50px,min(8vw,15svh),148px);line-height:.96}
+.eb{font-weight:700;margin-bottom:18px;color:var(--c)}[data-step=intro] .eb{color:var(--ink);font-size:clamp(18px,1.5vw,25px)}
+.lede{margin-top:clamp(20px,2vw,34px);max-width:27em;font-size:clamp(19px,1.5vw,25px);line-height:1.42;font-weight:600;letter-spacing:-.012em;text-wrap:pretty}
+.help{margin-top:16px;max-width:34em;color:var(--soft);text-wrap:pretty}[data-step=intro] .help{color:var(--ink)}
+.cutc,.opt,.go,.ghost{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.grid{display:grid;gap:10px;margin-top:clamp(30px,3vw,52px)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 24px;width:100%;min-height:92px;padding:18px 32px;text-align:left;border:0;background:var(--tile);transition:background .22s,color .22s}
+.opt.i{grid-template-columns:62px minmax(0,1fr) auto}.opt .gl{display:block;width:62px;height:auto;overflow:visible}
+.opt b{display:block;font-weight:700;font-size:clamp(21px,1.6vw,27px);letter-spacing:-.025em;line-height:1.18}.opt small{display:block;margin-top:4px;font-size:17px;line-height:1.4;color:var(--soft);transition:color .22s}
+.ln{fill:none;stroke:#fff;stroke-linejoin:miter;transition:stroke .22s}.sq{fill:#fff;transition:fill .22s}.ln.k{stroke:var(--c)}.sq.k{fill:var(--c)}
+.to{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:4.4;overflow:visible;transition:transform .35s cubic-bezier(.3,0,.2,1),stroke .22s}
+.tick{width:30px;height:30px;overflow:visible}.tick path{fill:none;stroke:var(--soft);stroke-width:2.6;transition:stroke .22s}.tick .t{stroke:transparent;stroke-width:4.4}
+.opt[aria-pressed=true]{background:var(--c);color:var(--ink)}.opt[aria-pressed=true] small{color:var(--ink)}.opt[aria-pressed=true] .ln.k,.opt[aria-pressed=true] .to,.opt[aria-pressed=true] .tick path{stroke:var(--ink)}.opt[aria-pressed=true] .sq.k{fill:var(--ink)}
+@media(hover:hover){.opt:hover{background:var(--c);color:var(--ink)}.opt:hover small{color:var(--ink)}.opt:hover .ln.k,.opt:hover .to,.opt:hover .tick path:first-child{stroke:var(--ink)}.opt:hover .sq.k{fill:var(--ink)}.opt:hover .to{transform:translate(4px,-4px)}}
+.opt:focus-visible{outline:0;box-shadow:inset 0 0 0 4px #fff}
+.go,.ghost{display:inline-flex;align-items:center;min-height:60px;padding:0 34px;border:0;font-weight:700;font-size:18px;letter-spacing:-.01em;transition:background .25s,color .25s}
+.go{background:#fff;color:var(--ink)}.go:hover{background:var(--c)}[data-step=intro] .go:hover{background:var(--ink);color:#fff}.go[disabled]{background:#2b2a27;color:#8d8a83;cursor:not-allowed}
+.ghost{background:#2b2a27;color:#fff}.ghost:hover{background:#fff;color:var(--ink)}.go:focus-visible,.ghost:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--c)}
+header .ghost{min-height:48px;padding:0 22px;font-size:16px}[data-step=intro] header .ghost{background:var(--ink)}[data-step=intro] header .ghost:hover{background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,2.8vw,46px);align-items:center}
+.field{margin-top:24px;max-width:520px;display:grid;gap:10px;font-weight:600}.field span{color:var(--soft);font-weight:500}
+.field input{font:inherit;font-size:19px;color:var(--ink);background:#fff;border:0;border-radius:0;padding:0 20px;min-height:60px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}.field input:focus{outline:0;box-shadow:inset 0 0 0 4px var(--c)}
+aside{background:var(--tile);--cut:22px;padding:28px 28px 32px}aside h2,.next h2{margin:0;color:#fff;font-size:clamp(21px,1.6vw,27px);letter-spacing:-.025em;line-height:1.2}aside .row{margin-top:18px}aside .k{font-size:16px;font-weight:700;color:var(--c)}aside .v{line-height:1.35}aside p{margin-top:14px;font-size:17px;line-height:1.45;color:var(--soft)}
+.note{margin-top:clamp(28px,2.8vw,46px);max-width:760px;background:#fff;color:var(--ink);padding:24px 28px 26px;--cut:22px}.note div{color:#4d4a45;font-size:16px}.note b{display:block;margin-top:4px;font-size:clamp(19px,1.5vw,24px);line-height:1.3;letter-spacing:-.018em;overflow-wrap:anywhere}
+.aside{font-size:17px;color:var(--soft);max-width:22em;line-height:1.4}
+.next{margin-top:clamp(48px,4.6vw,76px)}.next ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;max-width:980px}.next li{background:var(--tile);padding:24px 26px 28px;--cut:18px;line-height:1.42;color:var(--soft)}.next li b{display:block;color:var(--c);font-size:30px;line-height:1;letter-spacing:-.03em;margin-bottom:22px}
+#z{display:none;width:100%;height:auto;margin-bottom:34px}[data-step=result] #z{display:block}
+#screen{animation:in .45s cubic-bezier(.2,0,.1,1)}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:860px){:root{--cut:11px}body{font-size:17px}header{padding:22px var(--g) 18px;gap:12px}#plabel{display:none}header .ghost{min-height:44px;padding:0 16px;font-size:15px}
+main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44px;padding:24px 22px 28px}#z{display:none!important}
+.opt{padding:16px 18px;min-height:82px;gap:0 16px}.opt.i{grid-template-columns:48px minmax(0,1fr) auto}.opt .gl{width:48px}.opt small{font-size:16px}.to{width:20px;height:20px}.tick{width:26px;height:26px}
+.go,.ghost{min-height:54px;padding:0 26px}.next ol{grid-template-columns:1fr}.next li{display:grid;grid-template-columns:32px 1fr;padding:18px 20px 20px}.next li b{margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-step="intro">
 <header>
-<div class="wrap">
-<a class="brand" href="/" aria-label="Servidz home"><svg height="20" style="display: block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3252 648" role="img" aria-label="Servidz"><path fill="#f3f1ec" fill-rule="evenodd" d="M70 0L0 70L0 270L70 340L372 340L418 386L418 554L372 600L94 600L48 554L48 472L0 472L0 578L70 648L396 648L466 578L466 362L396 292L94 292L48 246L48 94L94 48L372 48L418 94L418 166L466 166L466 70L396 0ZM577 0L577 648L954 648L954 600L625 600L625 340L912 340L912 292L625 292L625 48L954 48L954 0ZM1046 0L1046 648L1094 648L1094 48L1392 48L1438 94L1438 246L1392 292L1145 292L1145 340L1325 340L1448 648L1502 648L1379 340L1416 340L1486 270L1486 70L1416 0ZM1551 0L1742 648L1832 648L2023 0L1970 0L1793 600L1781 600L1604 0ZM2102 0L2102 648L2150 648L2150 0ZM2275 0L2275 648L2630 648L2720 558L2720 90L2630 0ZM2323 48L2608 48L2672 112L2672 536L2608 600L2323 600Z"/><path fill="#FF6B5B" d="M2787 0L2787 48L3164 48L2787 573L2787 648L3252 648L3252 600L2835 600L3204 86L3204 241L3252 241L3252 0Z"/></svg></a>
-<span class="mono label hide-m" id="plabel">Find your fit · About two minutes</span>
-<a class="home-link" href="/">&larr; Back to home</a>
-</div>
-<div class="bar"><i id="pbar" style="width:0%"></i></div>
+<a class="brand" href="/" aria-label="Servidz home"><svg class="wm" viewBox="0 0 3252 648" role="img" aria-label="Servidz" fill="currentColor" fill-rule="evenodd"><path d="M70 0L0 70L0 270L70 340L372 340L418 386L418 554L372 600L94 600L48 554L48 472L0 472L0 578L70 648L396 648L466 578L466 362L396 292L94 292L48 246L48 94L94 48L372 48L418 94L418 166L466 166L466 70L396 0ZM577 0L577 648L954 648L954 600L625 600L625 340L912 340L912 292L625 292L625 48L954 48L954 0ZM1046 0L1046 648L1094 648L1094 48L1392 48L1438 94L1438 246L1392 292L1145 292L1145 340L1325 340L1448 648L1502 648L1379 340L1416 340L1486 270L1486 70L1416 0ZM1551 0L1742 648L1832 648L2023 0L1970 0L1793 600L1781 600L1604 0ZM2102 0L2102 648L2150 648L2150 0ZM2275 0L2275 648L2630 648L2720 558L2720 90L2630 0ZM2323 48L2608 48L2672 112L2672 536L2608 600L2323 600Z"/><path class="z" d="M2787 0L2787 48L3164 48L2787 573L2787 648L3252 648L3252 600L2835 600L3204 86L3204 241L3252 241L3252 0Z"/></svg></a>
+<span id="plabel">Find your fit · About two minutes</span>
+<a class="ghost" href="/">Back to home</a>
 </header>
+<div class="bar" aria-hidden="true"><i id="pbar"></i></div>
 <main>
-<aside aria-label="Your answers">
-<div class="mono label" style="margin-bottom:16px">Your path</div>
-<div id="summary"></div>
-</aside>
 <section id="screen" aria-live="polite"></section>
+<div><svg id="z" viewBox="0 0 465 648" aria-hidden="true"><path fill="#ff6b5b" d="M0 0V48H377L0 573V648H465V600H48L417 86V241H465V0Z"/></svg>
+<aside class="cutc" aria-label="Your answers"><h2>Your path</h2><div id="summary"></div></aside></div>
 </main>
-<noscript><p style="max-width:640px;margin:0 auto 64px;padding:0 20px">This page needs JavaScript. You can always write to <a href="mailto:office@servidz.com">office@servidz.com</a>.</p></noscript>
+<noscript><p style="max-width:640px;margin:0 auto 64px;padding:0 22px">This page needs JavaScript. You can always write to <a href="mailto:office@servidz.com">office@servidz.com</a>.</p></noscript>
 <script>
 (function () {
-  var A = '#FF6B5B', B = '#3D7BFF';
   var D = {
     who: [
-      { id: 'founder', label: "I'm building a company", sub: 'Early-stage and venture-track', tag: 'Founder', dot: B },
-      { id: 'owner', label: 'I own an established business', sub: 'Profitable, privately held, often family-run', tag: 'Owner', dot: A },
-      { id: 'solo', label: 'I run a business of one', sub: 'Solo founders, freelancers, coaches and creators', tag: 'Solo', dot: B },
-      { id: 'corporate', label: 'I lead growth at a larger company', sub: 'Corporate, PE-backed or institutional', tag: 'Company', dot: B },
-      { id: 'peer', label: "I'd like to trade introductions", sub: 'Agencies, operators and advisors', tag: 'Peer', dot: A },
-      { id: 'investor', label: "I'm an operator who invests", sub: 'Fellow operators who back companies and like to co-invest', tag: 'Investor', dot: '#fafafa' },
-      { id: 'talent', label: "I'm a rising star", sub: 'Ambitious, early in my career, and want to build ventures with Zach', tag: 'Talent', dot: A },
-      { id: 'vendor', label: 'Selling a service, or recruiting', sub: 'Vendors, agencies and recruiters', tag: 'Other', dot: '#52525b' }
+      { id: 'founder', label: "I'm building a company", sub: 'Early-stage and venture-track', tag: 'Founder' },
+      { id: 'owner', label: 'I own an established business', sub: 'Profitable, privately held, often family-run', tag: 'Owner' },
+      { id: 'solo', label: 'I run a business of one', sub: 'Solo founders, freelancers, coaches and creators', tag: 'Solo' },
+      { id: 'corporate', label: 'I lead growth at a larger company', sub: 'Corporate, PE-backed or institutional', tag: 'Company' },
+      { id: 'peer', label: "I'd like to trade introductions", sub: 'Agencies, operators and advisors', tag: 'Peer' },
+      { id: 'investor', label: "I'm an operator who invests", sub: 'Fellow operators who back companies and like to co-invest', tag: 'Investor' },
+      { id: 'talent', label: "I'm a rising star", sub: 'Ambitious, early in my career, and want to build ventures with Zach', tag: 'Talent' },
+      { id: 'vendor', label: 'Selling a service, or recruiting', sub: 'Vendors, agencies and recruiters', tag: 'Other' }
     ],
     skills: [
       { id: 'growth', label: 'Growth and sales', sub: 'Pipeline, partnerships, closing', tag: 'Growth' },
@@ -134,6 +131,18 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
       { id: 'other', label: 'Another way', sub: 'Search, a story, word of mouth', tag: 'Other' }
     ]
   };
+  // the same marks as the homepage doors
+  var ICON = {
+    founder: '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><path class="ln" pathLength="1" style="--i:1" stroke-width="4.8" d="M16.8 95.6L4.4 95.6L4.4 70.8L29.2 70.8L29.2 95.6L16.8 95.6"/><path class="ln" pathLength="1" style="--i:2" stroke-width="4.8" d="M50 95.6L37.6 95.6L37.6 70.8L62.4 70.8L62.4 95.6L50 95.6"/><path class="ln" pathLength="1" style="--i:3" stroke-width="4.8" d="M62.4 50L62.4 62.4L37.6 62.4L37.6 37.6L62.4 37.6L62.4 50"/><path class="ln" pathLength="1" style="--i:4" stroke-width="4.8" d="M95.6 83.2L95.6 95.6L70.8 95.6L70.8 70.8L95.6 70.8L95.6 83.2"/><path class="ln" pathLength="1" style="--i:5" stroke-width="4.8" d="M95.6 50L95.6 62.4L70.8 62.4L70.8 37.6L95.6 37.6L95.6 50"/><path class="sq k" style="--i:6" d="M75.4 0L98 0L98 23.6L90 31.6L67.4 31.6L67.4 8Z"/></svg>',
+    owner: '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><path class="sq k" style="--i:0" d="M11.7 8L28.3 8L24.3 31L24.3 40L18.3 46L9.7 46L3.7 40L3.7 31Z"/><path class="sq k" style="--i:1" d="M31.7 8L48.3 8L48.3 31L48.3 40L42.3 46L33.7 46L27.7 40L27.7 31Z"/><path class="sq k" style="--i:2" d="M51.7 8L68.3 8L72.3 31L72.3 40L66.3 46L57.7 46L51.7 40L51.7 31Z"/><path class="sq k" style="--i:3" d="M71.7 8L88.3 8L96.3 31L96.3 40L90.3 46L81.7 46L75.7 40L75.7 31Z"/><path class="ln" pathLength="1" style="--i:4" stroke-width="5.4" d="M11 52L11 92.3L89 92.3L89 52"/><path class="sq" style="--i:5" d="M50 57L50 77L22 77L22 57Z"/><path class="ln" pathLength="1" style="--i:6" stroke-width="4.8" d="M60.5 92L60.5 59.7L78.5 59.7L78.5 92"/></svg>',
+    solo: '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><path class="sq k" style="--i:0" d="M31 27a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z"/><path class="sq k" style="--i:1" d="M12 94L12 73L31 54L69 54L88 73L88 94Z"/></svg>',
+    corporate: '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><path class="ln" pathLength="1" style="--i:0" stroke-width="5.4" d="M93.3 50L93.3 93.3L38 93.3L38 16.7L48 6.7L93.3 6.7L93.3 50"/><path class="ln" pathLength="1" style="--i:1" stroke-width="5.4" d="M53 28L62 28"/><path class="ln" pathLength="1" style="--i:1" stroke-width="5.4" d="M70 28L79 28"/><path class="ln" pathLength="1" style="--i:1" stroke-width="5.4" d="M53 46L62 46"/><path class="ln" pathLength="1" style="--i:1" stroke-width="5.4" d="M70 46L79 46"/><path class="ln" pathLength="1" style="--i:1" stroke-width="5.4" d="M53 64L62 64"/><path class="ln" pathLength="1" style="--i:1" stroke-width="5.4" d="M70 64L79 64"/><path class="ln k" pathLength="1" style="--i:2" stroke-width="6.4" d="M16 93L16 44"/><path class="ln k" pathLength="1" style="--i:3" stroke-width="6.4" d="M2 58L16 44L30 58"/></svg>',
+    peer: '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><path class="ln" pathLength="1" style="--i:0" stroke-width="5" d="M12 28L79.2 28"/><path class="ln" pathLength="1" style="--i:1" stroke-width="2.75" d="M60 8L80 28L60 48"/><path class="ln" pathLength="1" style="--i:2" stroke-width="5" d="M75 7L96 28L75 49"/><path class="ln k" pathLength="1" style="--i:3" stroke-width="5" d="M88 72L20.8 72"/><path class="ln k" pathLength="1" style="--i:4" stroke-width="2.75" d="M40 92L20 72L40 52"/><path class="ln k" pathLength="1" style="--i:5" stroke-width="5" d="M25 93L4 72L25 51"/></svg>',
+    investor: '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><mask id="ic-co" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><path fill="#fff" d="M-10 -10H110V110H-10Z"/><path fill="#000" d="M39.58 22.77L34.87 18.06L25.13 18.06L20.42 22.77L20.42 28.59L25.13 33.3L32.97 33.3L34.98 35.31L34.98 37.33L32.97 39.34L27.03 39.34L25.02 37.33L25.02 36.04L20.42 36.04L20.42 39.23L25.13 43.94L34.87 43.94L39.58 39.23L39.58 33.41L34.87 28.7L27.03 28.7L25.02 26.69L25.02 24.67L27.03 22.66L32.97 22.66L34.98 24.67L34.98 25.96L39.58 25.96ZM27.7 20.36L32.3 20.36L32.3 13.08L27.7 13.08ZM27.7 48.92L32.3 48.92L32.3 41.64L27.7 41.64Z"/></mask><g mask="url(#ic-co)"><path class="sq k" style="--i:0" d="M3 31a27 27 0 1 0 54 0a27 27 0 1 0 -54 0Z"/></g><path class="ln" pathLength="1" style="--i:1" stroke-width="6.2" d="M5 92L33 70L52 83L90 46"/><path class="ln" pathLength="1" style="--i:2" stroke-width="6.2" d="M68 43.5L92.3 43.5L92.3 68"/></svg>',
+    talent: '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><path class="sq k" style="--i:0" d="M59 22L65.08 34.92L78 41L65.08 47.08L59 60L52.92 47.08L40 41L52.92 34.92Z"/><path class="ln" pathLength="1" style="--i:1" stroke-width="5" d="M82.39 46.67L94.44 41L70.34 29.66L59 5.56L47.66 29.66L23.56 41L47.66 52.34L59 76.44L70.34 52.34L82.39 46.67"/><path class="ln" pathLength="1" style="--i:2" stroke-width="5" d="M35 65L4 96"/><path class="ln" pathLength="1" style="--i:3" stroke-width="2.75" d="M26 56L7 75"/><path class="ln" pathLength="1" style="--i:3" stroke-width="2.75" d="M44 74L25 93"/></svg>'
+  };
+  var ARROW = '<svg class="to" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 27L27 3M7 3H27V23"/></svg>';
+  var TICK = '<svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 2H28V22L22 28H2V8Z"/><path class="t" d="M8 15L13.500 20.500L23 10"/></svg>';
   var T = {
     who: ['Which sounds most like you?', 'Pick the closest. You can add detail in your note.'],
     skills: ['What do you bring?', 'Pick your strongest lane. Show the rest in your note.'],
@@ -172,43 +181,48 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
   }
   function renderSummary(sm) {
     document.getElementById('summary').innerHTML = sm.length
-      ? sm.map(function (r) { return '<div class="row"><div class="k mono">' + esc(r[0]) + '</div><div class="v">' + esc(r[1]) + '</div></div>'; }).join('')
-      : '<p style="margin:0;font-size:14px;line-height:1.6;color:#8d8a83">Your answers appear here as you go. Nothing is sent until you choose to email.</p>';
+      ? sm.map(function (r) { return '<div class="row"><div class="k">' + esc(r[0]) + '</div><div class="v">' + esc(r[1]) + '</div></div>'; }).join('')
+      : '<p>Your answers appear here as you go. Nothing is sent until you choose to email.</p>';
+  }
+  function curl(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/'/g, '\u2019');
   }
   function render(moveFocus) {
     var el = document.getElementById('screen'), step = S.step, isQ = !!T[step];
     var q = seq(S.who || 'founder').filter(function (x) { return x !== 'result' && x !== 'exit'; });
     var total = S.who ? q.length : 5, idx = q.indexOf(step);
     document.getElementById('plabel').textContent = 'Find your fit · ' + (step === 'intro' ? 'About two minutes' : isQ ? 'Question ' + (idx + 1) + ' of ' + total : 'Done');
-    document.getElementById('pbar').style.width = (step === 'intro' ? 0 : isQ ? Math.round(idx / total * 100) : 100) + '%';
+    document.getElementById('pbar').style.width = (step === 'intro' ? 0 : isQ ? Math.round((idx + 1) / (total + 1) * 100) : 100) + '%';
+    document.body.setAttribute('data-step', isQ ? 'question' : step);
     var sm = summary();
     renderSummary(sm);
     var h = '';
     if (step === 'intro') {
-      h = '<div class="mono label" style="margin-bottom:28px">Glad you\'re here</div>' +
-        '<h1 style="font-size:76px">Let\'s see if there\'s <em>a fit.</em></h1>' +
-        '<p class="lede" style="font-size:18px">Five quick questions, about two minutes. If it looks like a fit, your answers become a short note that goes straight to Zach, and you add the rest in your own words.</p>' +
-        '<p class="help" style="margin-bottom:40px">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p>' +
-        '<button type="button" class="btn" data-a="start" style="font-size:16px;padding:16px 24px">Start</button>';
+      h = '<div><p class="eb">Glad you\'re here</p>' +
+        '<h1>Let\'s see if there\'s a fit.</h1>' +
+        '<p class="lede">Five quick questions, about two minutes. If it looks like a fit, your answers become a short note that goes straight to Zach, and you add the rest in your own words.</p>' +
+        '<p class="help">Professional referral preferred, but everyone gets a fair read. No pricing, no pitch, no signup.</p>' +
+        '<div class="actions"><button type="button" class="go" data-a="start">Start</button></div></div>';
     } else if (isQ) {
       var multi = step === 'needs';
       var title = step === 'needs' && S.who === 'peer' ? 'Where do your clients need help?' : T[step][0];
-      h = '<div class="mono" style="font-size:12px;letter-spacing:.08em;color:#8d8a83;margin-bottom:16px">Question ' + (idx + 1) + ' of ' + total + '</div>' +
-        '<h1 style="margin-bottom:12px">' + esc(title) + '</h1><p class="help">' + esc(T[step][1]) + '</p><div class="grid">';
+      h = '<p class="eb">Question ' + (idx + 1) + ' of ' + total + '</p>' +
+        '<h1>' + esc(title) + '</h1><p class="help">' + esc(T[step][1]) + '</p><div class="grid">';
       D[step].forEach(function (o) {
         var on = multi ? S.needs.indexOf(o.id) >= 0 : S[step] === o.id;
-        h += '<button type="button" class="opt" data-k="' + step + '" data-id="' + o.id + '" aria-pressed="' + on + '">' +
-          '<span class="d" style="background:' + (on ? A : '#262523') + '"></span>' +
-          '<span><b>' + esc(o.label) + '</b><small>' + esc(o.sub) + '</small></span></button>';
+        var icon = step === 'who' && ICON[o.id] || '', stays = multi || step === 'source';
+        h += '<button type="button" class="opt' + (icon ? ' i' : '') + '" data-k="' + step + '" data-id="' + o.id + '" aria-pressed="' + on + '">' +
+          icon + '<span><b>' + esc(o.label) + '</b><small>' + esc(o.sub) + '</small></span>' + (stays ? TICK : ARROW) + '</button>';
       });
       h += '</div>';
       if (step === 'source' && S.source === 'referral') {
-        h += '<div class="field"><label for="ref" style="font-size:14px">Who referred you? <span style="color:#8d8a83">(optional)</span></label>' +
+        h += '<div class="field"><label for="ref">Who referred you? <span>(optional)</span></label>' +
           '<input id="ref" type="text" placeholder="Name" autocomplete="off" value="' + esc(S.referrer) + '"></div>';
       }
       var can = step === 'needs' ? S.needs.length > 0 : step === 'source' ? !!S.source : true;
       h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
-        ((step === 'needs' || step === 'source') ? '<button type="button" class="btn" data-a="next"' + (can ? '' : ' disabled') + '>Continue</button>' : '') + '</div>';
+        ((step === 'needs' || step === 'source') ? '<button type="button" class="go" data-a="next"' + (can ? '' : ' disabled') + '>Continue</button>' : '') + '</div>';
     } else if (step === 'result') {
       var W = find('who', S.who), K = find('skills', S.skills), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
       var src = SO ? (SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.tag) : '';
@@ -231,28 +245,27 @@ ol.next{margin:0 0 48px;padding-left:20px;display:flex;flex-direction:column;gap
         ti = 'Love the ambition.';
         bo = 'Tell Zach what you have built so far, what you want to build next and where to see your work. A link beats a resume.';
       }
-      h = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:24px"><span class="dot"></span><span class="mono label">' + esc(eb) + '</span></div>' +
-        '<h1>' + esc(ti) + '</h1><p class="lede" style="margin-bottom:32px">' + esc(bo) + '</p>' +
-        '<div class="card"><div class="mono label" style="letter-spacing:.18em;margin-bottom:8px">Subject line we\'ll pre-fill</div>' +
-        '<div class="mono" style="font-size:15px;color:#f3f1ec;line-height:1.5;overflow-wrap:anywhere">' + esc(subject) + '</div></div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-bottom:48px">' +
-        '<a class="btn" style="font-size:16px;padding:16px 24px" href="' + esc(mailto) + '">Email office@servidz.com</a>' +
-        '<span style="font-size:14px;color:#8d8a83">No mail app? Copy office@servidz.com and paste the subject above.</span></div>' +
-        '<div class="mono label" style="letter-spacing:.18em;margin-bottom:16px">What happens next</div>' +
-        '<ol class="next"><li>Your note goes straight to Zach, tagged so nothing gets lost.</li>' +
-        '<li>If there\'s a fit, you\'ll hear back about a short conversation.</li>' +
-        '<li>Any work starts on one standard page, with no surprises.</li></ol>' +
-        '<button type="button" class="ghost" data-a="restart">Start over</button>';
+      h = '<p class="eb">' + esc(eb) + '</p><h1>' + esc(ti) + '</h1><p class="lede">' + esc(bo) + '</p>' +
+        '<div class="note cutc"><div>Subject line we\'ll pre-fill</div><b>' + esc(subject) + '</b></div>' +
+        '<div class="actions"><a class="go" href="' + esc(mailto) + '">Email office@servidz.com</a>' +
+        '<span class="aside">No mail app? Copy office@servidz.com and paste the subject above.</span></div>' +
+        '<div class="next"><h2>What happens next</h2>' +
+        '<ol><li class="cutc"><b>1</b><span>Your note goes straight to Zach, tagged so nothing gets lost.</span></li>' +
+        '<li class="cutc"><b>2</b><span>If there\'s a fit, you\'ll hear back about a short conversation.</span></li>' +
+        '<li class="cutc"><b>3</b><span>Any work starts on one standard page, with no surprises.</span></li></ol></div>' +
+        '<div class="actions"><button type="button" class="ghost" data-a="restart">Start over</button></div>';
     } else if (step === 'exit') {
-      h = '<div class="mono label" style="margin-bottom:24px">Thank you</div>' +
+      h = '<p class="eb">Thank you</p>' +
         '<h1>We appreciate you thinking of Servidz.</h1>' +
         '<p class="lede">We don\'t take vendor proposals or recruiting pitches through the site, so we\'d rather tell you now than leave you waiting. When there\'s a need, it goes to people we already know first.</p>' +
-        '<p class="help" style="margin-bottom:40px">If you\'re looking to build with Zach, head back and pick &ldquo;I\'m a rising star.&rdquo; Either way, we\'d love to stay connected.</p>' +
-        '<div class="actions" style="margin-top:0"><button type="button" class="ghost" data-a="back">Back</button>' +
-        '<a class="btn" href="https://www.linkedin.com/in/zservideo/">Follow Zach on LinkedIn</a>' +
+        '<p class="help">If you\'re looking to build with Zach, head back and pick &ldquo;I\'m a rising star.&rdquo; Either way, we\'d love to stay connected.</p>' +
+        '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
+        '<a class="go" href="https://www.linkedin.com/in/zservideo/">Follow Zach on LinkedIn</a>' +
         '<a class="ghost" href="/">Back to servidz.com</a></div>';
     }
     el.innerHTML = h;
+    curl(el); curl(document.getElementById('summary'));
+    if (moveFocus) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
     if (moveFocus) {
       var f = el.querySelector('h1');
       if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
