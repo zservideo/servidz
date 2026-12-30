@@ -131,6 +131,24 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
       { id: 'intros', label: 'Introductions, both ways', sub: 'A referral relationship on the record', tag: 'Introductions' },
       { id: 'unsure', label: 'Not sure yet', sub: "That's fine. The conversation sorts it out", tag: 'Open' }
     ],
+    // a business of one gets its own three questions: the job, the date, the thing to show
+    job: [
+      { id: 'customers', label: 'Finding customers and following up', sub: 'Leads, sponsors, proposals, the replies you owe people', tag: 'Customers' },
+      { id: 'story', label: 'My brand, deck and story', sub: 'Looking and sounding as good as the idea', tag: 'Brand' },
+      { id: 'content', label: 'Content and social', sub: 'Showing up every week without living on your phone', tag: 'Content' },
+      { id: 'launch', label: 'A launch or an event', sub: "A lot of moving parts, and it's all on you", tag: 'Launch' },
+      { id: 'admin', label: 'The admin', sub: 'Inbox, calendar, notes and paperwork', tag: 'Admin' }
+    ],
+    when: [
+      { id: 'month', label: 'Yes, within a month', sub: 'A launch, an event, a pitch, a deadline', tag: 'Within a month' },
+      { id: 'season', label: 'Yes, in the next few months', sub: "There's time to do it right", tag: 'Next few months' },
+      { id: 'none', label: 'Not yet', sub: 'Choosing one can be the first step', tag: 'No date yet' }
+    ],
+    share: [
+      { id: 'deck', label: 'A deck or a draft', sub: 'Rough is fine. It says the most', tag: 'Deck' },
+      { id: 'site', label: 'A website or social page', sub: 'A link is plenty', tag: 'Link' },
+      { id: 'words', label: 'A few lines in my own words', sub: "Nothing made yet, and that's okay", tag: 'In words' }
+    ],
     source: [
       { id: 'referral', label: 'Someone referred me', sub: 'A person who knows Servidz', tag: 'Referred' },
       { id: 'linkedin', label: 'Something I read or heard', sub: 'LinkedIn, a column or a podcast', tag: 'Read' },
@@ -172,13 +190,17 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
     moment: ['What moment are you in?', 'Servidz does its best work at one of these four.'],
     needs: ['What would move the needle?', 'Pick up to three.'],
     people: ['What kind of connections would move things forward, and why?', 'Think types of people, not names. A sentence or two is plenty, and you can skip this one.'],
+    job: ['What would you hand off first?', 'Pick the one that eats your week.'],
+    when: ['Is there a date you\'re working toward?', 'A real date makes it easier to see what matters now and what can wait.'],
+    share: ['What could you show Zach?', 'One real thing you\'ve made says more than a polished pitch.'],
     shape: ['How would you like to work?', 'No wrong answer. The terms are the same one page either way.'],
     source: ['How did you find Servidz?', 'Professional referral preferred.']
   };
-  function fresh() { return { step: 'who', who: null, skills: null, focus: null, moment: null, needs: [], people: '', shape: null, source: null, referrer: '' }; }
+  function fresh() { return { step: 'who', who: null, skills: null, focus: null, moment: null, needs: [], people: '', shape: null, job: null, when: null, share: null, source: null, referrer: '' }; }
   var S = fresh();
   function seq(w) {
     if (w === 'vendor') return ['who', 'exit'];
+    if (w === 'solo') return ['who', 'job', 'when', 'share', 'people', 'source', 'result'];
     if (w === 'peer') return ['who', 'needs', 'people', 'source', 'result'];
     if (w === 'investor') return ['who', 'focus', 'people', 'source', 'result'];
     if (w === 'talent') return ['who', 'skills', 'people', 'source', 'result'];
@@ -198,6 +220,7 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
     if (F) r.push(['Backs', F.label]);
     if (M) r.push(['Moment', M.label]);
     if (S.needs.length) r.push(['Needs', S.needs.map(function (n) { return find('needs', n).label; }).join(', ')]);
+    [['job', 'Hand off first'], ['when', 'Working toward a date'], ['share', 'Can show']].forEach(function (p) { var o = find(p[0], S[p[0]]); if (o) r.push([p[1], o.label]); });
     if (S.people.trim()) r.push(['Connections that would help', S.people.trim().replace(/\s+/g, ' ')]);
     if (SH) r.push(['Shape', SH.label]);
     if (SO) r.push(['Found us', SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.label]);
@@ -248,6 +271,7 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
         h += '<div class="field"><label for="ref">Who referred you? <span>(optional)</span></label>' +
           '<input id="ref" type="text" placeholder="Name" autocomplete="off" value="' + esc(S.referrer) + '"></div>';
       }
+      if (step === 'share') h += '<p class="help">You add it to the email yourself at the end. Zach uses AI tools to help him prepare, so please leave out customer data, passwords and anything under an NDA.</p>';
       var can = step === 'needs' ? S.needs.length > 0 : step === 'source' ? !!S.source : true;
       if (step === 'who') h += '</div></div>';
       else h += '<div class="actions"><button type="button" class="ghost" data-a="back">Back</button>' +
@@ -255,10 +279,14 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
     } else if (step === 'result') {
       var W = find('who', S.who), K = find('skills', S.skills), F = find('focus', S.focus), M = find('moment', S.moment), SO = find('source', S.source);
       var src = SO ? (SO.id === 'referral' && S.referrer ? 'Referred by ' + S.referrer : SO.tag) : '';
-      var subject = ['Fit', W && W.tag, K && K.tag, F && F.tag, M && M.tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
+      var subject = ['Fit', W && W.tag, K && K.tag, F && F.tag, M && M.tag, S.job && find('job', S.job).tag, S.when && find('when', S.when).tag, S.share && find('share', S.share).tag, S.needs[0] && find('needs', S.needs[0]).tag, src].filter(Boolean).join(' · ');
       var lines = ['Hi Servidz office,', ''];
       sm.forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
-      lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
+      if (S.who === 'solo') lines.push('', 'What I do, in two lines:', '', '',
+        S.when === 'none' ? 'What I would love to make happen:' : 'What is coming up, and the date:', '', '',
+        S.share === 'deck' ? 'My deck or draft (attached, or a link):' : S.share === 'site' ? 'My website or social page:' : 'Where things stand today:', '', '',
+        'The one question I would ask Zach first:', '', '', 'AI tools I use now, if any:', 'Name:', 'Business name:', '');
+      else lines.push('', 'A little more about me and what I have in mind:', '', '', 'Name:', 'Company and website:', '');
       var mailto = 'mailto:office@servidz.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       var ref = SO && SO.id === 'referral';
       var eb = ref ? 'Referred · read first' : 'Ready to send';
@@ -274,6 +302,7 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
         ti = 'Love the ambition.';
         bo = 'Tell Zach what you have built so far, what you want to build next and where to see your work. A link beats a resume.';
       }
+      if (S.who === 'solo') bo = 'We turned your answers into a short note. ' + (S.share === 'deck' ? 'Open it, attach your deck or paste a link' : S.share === 'site' ? 'Open it, paste your link' : 'Open it, say where things stand') + ', and add the one question you\'d ask first. It goes straight to Zach.';
       h = '<p class="eb">' + esc(eb) + '</p><h1>' + esc(ti) + '</h1><p class="lede">' + esc(bo) + '</p>' +
         '<div class="note cutc"><div>Subject line we\'ll pre-fill</div><b>' + esc(subject) + '</b></div>' +
         '<div class="actions"><a class="go" href="' + esc(mailto) + '">Email office@servidz.com</a>' +
@@ -322,7 +351,7 @@ main,[data-step=result] main{display:block;padding-top:36px}aside{margin-top:44p
       return;
     }
     S[k] = id;
-    if (k === 'who') { S.people = ''; S.skills = null; S.focus = null; S.moment = null; S.needs = []; S.shape = null; }
+    if (k === 'who') { S.people = ''; S.skills = null; S.focus = null; S.moment = null; S.needs = []; S.shape = null; S.job = null; S.when = null; S.share = null; }
     var q = seq(S.who);
     S.step = q[q.indexOf(k) + 1];
     render(true);
